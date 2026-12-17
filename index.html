@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#081a3a">
+<title>Q79 复刻 · 缅中双语 Demo</title>
+<style>
+:root{--bg:#071632;--bg2:#0a2148;--panel:#0c2757;--panel2:#10316b;--line:rgba(110,180,255,.22);--txt:#eef4ff;--muted:#9fb6dd;--cyan:#3fd8ff;--gold:#ffc93c;--gold2:#ffe45c;--green:#22c55e;--red:#f43f5e;--blue:#2f8cff;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:#030b1f;color:var(--txt);font-family:'Noto Sans SC','Noto Sans Myanmar','Myanmar Text','PingFang SC','Microsoft YaHei',system-ui,sans-serif;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button{cursor:pointer;font:inherit;color:inherit;border:none;background:none}
+input,select,textarea{font:inherit;color:inherit}
+.hidden{display:none!important}
+svg{display:block}
+.app{max-width:480px;margin:0 auto;min-height:100dvh;height:100dvh;display:flex;flex-direction:column;background:linear-gradient(180deg,#081a3a 0%,#061530 60%,#040e24 100%);position:relative;overflow:hidden;box-shadow:0 0 60px rgba(0,0,0,.6)}
+.scroll{flex:1;overflow-y:auto;padding:0 12px 14px;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+/* ===== 顶部 ===== */
+.mhead{flex:0 0 auto;background:#081a3a;border-bottom:1px solid rgba(90,160,255,.18);position:sticky;top:0;z-index:30}
+.top-app{display:flex;align-items:center;gap:10px;padding:8px 12px 4px}
+.appicon{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,#ff3d8b,#ffb400);display:grid;place-items:center;font-weight:900;font-size:12px;color:#fff;border:1px solid rgba(255,255,255,.35);flex:0 0 42px}
+.appmeta{flex:1;min-width:0}
+.appname{font-weight:900;font-size:15px;color:#fff;line-height:1.25}
+.stars{color:var(--gold);font-size:13px;letter-spacing:2px;line-height:1.1}
+.dlapp{background:linear-gradient(180deg,#3aa5ff,#1668e3);color:#fff;font-weight:800;font-size:14px;border:1px solid rgba(160,220,255,.45);border-radius:12px;padding:8px 16px;white-space:nowrap}
+.appx{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.12);color:#cfe0ff;font-size:13px;display:grid;place-items:center}
+.hd{display:flex;align-items:center;gap:7px;padding:5px 12px 10px}
+.burger{width:34px;height:34px;display:grid;place-items:center;flex:0 0 34px;color:#fff}
+.logo{display:flex;align-items:baseline;gap:1px;cursor:pointer;flex:0 0 auto;font-style:italic;font-weight:900}
+.logo b{font-size:23px;color:#ff9d2e;-webkit-text-stroke:1px #fff;text-shadow:0 2px 0 #b45309;line-height:1}
+.logo i{font-size:13px;color:#5cc8ff;-webkit-text-stroke:.5px #fff;font-style:italic}
+.a80{background:linear-gradient(180deg,#fff,#dbeafe);color:#1d4fe0;font-weight:900;font-size:14px;font-style:italic;border-radius:7px;padding:2px 6px;border:1px solid #93c5fd}
+.hd-sp{flex:1}
+.btn-login{background:linear-gradient(180deg,#3aa5ff,#1668e3);color:#fff;font-weight:800;font-size:13px;border:1px solid rgba(160,220,255,.5);border-radius:11px;padding:8px 14px;white-space:nowrap}
+.btn-reg{position:relative;background:linear-gradient(180deg,#2ee06a,#12a94a);color:#fff;font-weight:800;font-size:13px;border:1px solid rgba(160,255,200,.5);border-radius:11px;padding:8px 14px;white-space:nowrap;margin-right:20px}
+.reg-badge{position:absolute;top:-11px;right:-22px;background:linear-gradient(180deg,#ffe45c,#ffa800);color:#7a2a00;font-size:10px;font-weight:900;border-radius:8px;padding:1px 5px;white-space:nowrap}
+.lang-btn{background:rgba(47,140,255,.16);border:1px solid rgba(125,211,252,.45);color:#9bd4ff;border-radius:9px;padding:6px 8px;font-size:12px;font-weight:700;white-space:nowrap}
+/* ===== 首页 ===== */
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 10px}
+.qa{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;height:54px;border-radius:14px;background:linear-gradient(180deg,#45adff 0%,#1768e6 55%,#0d4fc4 100%);border:1px solid rgba(170,225,255,.55);color:#fff;font-weight:900;font-size:17px;box-shadow:0 6px 16px rgba(23,104,230,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+.qa.alt{background:linear-gradient(180deg,#2fb7ff 0%,#1276dd 55%,#0b52bb 100%)}
+.qa svg{width:22px;height:22px}
+.qbadge{position:absolute;top:-11px;right:10px;background:linear-gradient(180deg,#ffe45c,#ffa800);color:#7a2a00;font-size:11px;font-weight:900;border-radius:9px;padding:2px 7px;border:1px solid #fff3b0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:8px 14px;border-radius:11px;background:linear-gradient(180deg,rgba(30,74,160,.85),rgba(13,36,92,.9));border:1px solid rgba(96,165,250,.28);font-size:12px;font-weight:700;color:#cfe6ff;white-space:nowrap}
+.chip.active{border-color:var(--cyan);color:#fff;box-shadow:0 0 0 1px rgba(63,216,255,.5),0 6px 14px rgba(37,99,235,.35)}
+.sec-h{display:flex;align-items:center;justify-content:space-between;margin:10px 2px 8px;font-weight:900;font-size:14px;color:#fff}
+.sec-h a{color:var(--cyan);font-size:12px;font-weight:700}
+.ggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px}
+.gitem{cursor:pointer}
+.cover{position:relative;aspect-ratio:1/1;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.18);box-shadow:0 6px 14px rgba(0,0,0,.35)}
+.cover:before{content:"";position:absolute;width:70%;height:70%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.35),transparent 65%);top:-15%;right:-15%}
+.cover:after{content:"";position:absolute;left:-20%;bottom:-30%;width:80%;height:60%;border-radius:50%;background:rgba(0,0,0,.25)}
+.cover span{position:relative;z-index:1;font-weight:900;font-style:italic;font-size:15px;line-height:1.15;text-align:center;padding:0 4px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.55),0 0 10px rgba(0,0,0,.4);letter-spacing:.5px}
+.cover .jl{position:absolute;z-index:2;top:4px;right:4px;background:linear-gradient(180deg,#ffe45c,#ff9d00);color:#5b1e00;font-size:9px;font-weight:900;border-radius:5px;padding:1px 4px}
+.fav{position:absolute;z-index:3;bottom:4px;right:4px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.35);display:grid;place-items:center;color:#fff;font-size:12px}
+.fav.on{color:#ff4d7a}
+.gname{margin-top:5px;text-align:center;font-size:12px;font-weight:700;color:#eef4ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bigwin{margin:12px 0 4px;display:flex;align-items:center;gap:10px;border-radius:12px;padding:9px 12px;background:linear-gradient(90deg,#3d0707,#c81e1e 50%,#3d0707);border:1px solid rgba(255,130,130,.45);cursor:pointer}
+.bigwin .bw-l{font-weight:900;font-style:italic;font-size:11px;line-height:1.1;color:#ffe45c}
+.bigwin .bw-n{flex:1;font-weight:900;font-size:17px;color:#ffe45c;text-shadow:0 2px 0 #7a1500;white-space:nowrap;overflow:hidden}
+.qgrid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.qent{background:linear-gradient(180deg,rgba(20,56,122,.9),rgba(10,31,78,.95));border:1px solid rgba(96,165,250,.28);border-radius:12px;padding:10px 4px;text-align:center;font-size:12px;font-weight:700;color:#dbeaff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px}
+.qent svg{width:22px;height:22px;color:var(--cyan)}
+/* ===== 卡片/表单 ===== */
+.card{background:linear-gradient(180deg,rgba(16,44,104,.92),rgba(9,27,70,.95));border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:12px;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.card-t{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:900;font-size:15px;margin-bottom:10px}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.tiny{font-size:11px}
+.hint{font-size:12px;color:var(--muted)}
+.gold{color:var(--gold2)!important}.green{color:#4ade80!important}.red{color:#fb7185!important}.cyan{color:var(--cyan)!important}
+.field{margin-bottom:11px}
+.field label{display:block;font-size:12px;color:#bcd2f5;font-weight:700;margin-bottom:5px}
+.input{width:100%;padding:11px 12px;border-radius:11px;background:rgba(4,18,48,.75);border:1px solid rgba(110,180,255,.3);color:#fff;outline:none;font-size:14px}
+.input:focus{border-color:var(--cyan);box-shadow:0 0 0 2px rgba(63,216,255,.18)}
+textarea.input{min-height:76px;resize:vertical}
+select.input{appearance:none}
+.row{display:flex;align-items:center;gap:8px}
+.between{justify-content:space-between}
+.wrap{flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 14px;border-radius:11px;font-weight:800;font-size:14px;border:1px solid transparent;white-space:nowrap}
+.btn svg{width:16px;height:16px}
+.btn-blue{background:linear-gradient(180deg,#3fa9ff,#1768e6);color:#fff;border-color:rgba(160,220,255,.5)}
+.btn-gold{background:linear-gradient(180deg,#ffd25a,#f59e0b);color:#2a1500;border-color:#ffe9a8}
+.btn-green{background:linear-gradient(180deg,#2ee06a,#12a94a);color:#fff;border-color:rgba(160,255,200,.5)}
+.btn-ghost{background:rgba(47,140,255,.12);border-color:rgba(125,211,252,.35);color:#cfe6ff}
+.btn-block{display:flex;width:100%}
+.btn-sm{padding:7px 10px;font-size:12px;border-radius:9px}
+.btn:disabled{opacity:.5}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:8px 0 12px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;padding:8px 13px;border-radius:10px;background:rgba(20,56,122,.65);border:1px solid rgba(96,165,250,.25);color:#b9d2f8;font-size:12.5px;font-weight:700;white-space:nowrap}
+.tab.active{background:linear-gradient(180deg,#3fa9ff,#1768e6);color:#fff;border-color:rgba(170,225,255,.55)}
+.badge{display:inline-block;padding:2px 7px;border-radius:7px;font-size:11px;font-weight:800;white-space:nowrap}
+.b-gold{background:rgba(255,201,60,.18);color:var(--gold2);border:1px solid rgba(255,201,60,.4)}
+.b-green{background:rgba(34,197,94,.18);color:#4ade80;border:1px solid rgba(34,197,94,.4)}
+.b-red{background:rgba(244,63,94,.18);color:#fb7185;border:1px solid rgba(244,63,94,.4)}
+.b-cyan{background:rgba(63,216,255,.16);color:var(--cyan);border:1px solid rgba(63,216,255,.4)}
+.b-gray{background:rgba(255,255,255,.08);color:#b9c8e6}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.stat{background:linear-gradient(180deg,rgba(18,48,112,.9),rgba(10,29,74,.95));border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat .k{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:5px}
+.stat .k svg{width:14px;height:14px}
+.stat .v{font-size:20px;font-weight:900;margin-top:4px}
+.tbl-wrap{overflow-x:auto}
+table.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th{text-align:left;color:var(--muted);font-weight:700;padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:9px 6px;border-bottom:1px dashed rgba(110,180,255,.14);white-space:nowrap}
+.list-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed rgba(110,180,255,.16);flex-wrap:wrap}
+.list-item:last-child{border-bottom:none}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);flex:0 0 8px}
+.progress{height:8px;border-radius:8px;background:rgba(4,18,48,.8);overflow:hidden;border:1px solid rgba(110,180,255,.2)}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#3fd8ff,#3b82f6);border-radius:8px}
+.pay-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.pm{display:flex;align-items:center;gap:8px;padding:10px;border-radius:12px;background:rgba(6,24,60,.7);border:1px solid rgba(110,180,255,.25);font-size:12.5px;font-weight:700;cursor:pointer}
+.pm.active{border-color:var(--cyan);background:rgba(23,104,230,.25);box-shadow:0 0 0 1px rgba(63,216,255,.35)}
+.pm .ic{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#0066ff,#00b3ff);display:grid;place-items:center;font-size:9px;font-weight:900;color:#fff;flex:0 0 30px}
+.kbz{border-radius:14px;border:1px solid rgba(125,211,252,.35);background:linear-gradient(180deg,rgba(14,52,120,.85),rgba(8,28,72,.92));padding:12px;margin-bottom:12px}
+.kbz-h{display:flex;align-items:center;gap:8px;font-weight:900;color:var(--cyan);margin-bottom:8px}
+.kbz-row{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:12.5px;border-bottom:1px dashed rgba(125,211,252,.18)}
+.kbz-row b{color:var(--gold2)}
+.qr{width:132px;height:132px;margin:8px auto;border-radius:10px;background:#fff;padding:7px}
+.quick{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.quick button{padding:6px 12px;border-radius:9px;background:rgba(47,140,255,.14);border:1px solid rgba(125,211,252,.3);color:#cfe6ff;font-size:12px;font-weight:700}
+/* 优惠页活动卡 */
+.promo-h{font-size:21px;font-weight:900;color:var(--cyan);margin:6px 0 10px}
+.pact{border-radius:14px;overflow:hidden;background:#0a2148;border:1px solid rgba(90,160,255,.28);box-shadow:0 8px 20px rgba(0,0,0,.25);margin-bottom:12px}
+.pact-b{position:relative;padding:18px 16px 16px;min-height:128px;display:flex;flex-direction:column;justify-content:center;gap:4px;overflow:hidden}
+.pact-b:after{content:"";position:absolute;right:-30px;bottom:-30px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.15)}
+.pact-big{font-size:19px;font-weight:900;line-height:1.35;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.35);position:relative;z-index:1}
+.pact-num{font-size:31px;font-weight:900;color:#ffe45c;text-shadow:0 3px 0 #a3470a;line-height:1.15;position:relative;z-index:1}
+.pact-tag{position:absolute;top:8px;right:8px;background:rgba(220,38,38,.92);color:#fff;font-size:10px;font-weight:800;border-radius:7px;padding:2px 7px;z-index:1}
+.pact-f{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#0a1f45}
+.view-btn{background:linear-gradient(180deg,#3aa5ff,#1668e3);color:#fff;font-weight:800;font-size:13px;border:1px solid rgba(160,220,255,.5);border-radius:10px;padding:8px 20px;white-space:nowrap}
+/* 底栏 */
+.tabbar{flex:0 0 auto;display:flex;justify-content:space-around;align-items:flex-end;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,#0d316f 0%,#081f4d 42%,#051633 100%);border-top:1px solid rgba(110,190,255,.5);border-radius:16px 16px 0 0;box-shadow:0 -4px 22px rgba(50,150,255,.3),inset 0 1px 0 rgba(160,220,255,.35);z-index:20}
+.tb{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700;color:#dbeafe;padding:4px 0 2px}
+.tb svg{width:21px;height:21px}
+.tb.active{color:var(--cyan);text-shadow:0 0 10px rgba(63,216,255,.6)}
+.tb.center{flex:0 0 66px}
+.tb.center .ic{width:50px;height:50px;margin-top:-22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#5cf0a0,#16a34a 70%,#0c7a38);border:3px solid #0b2a66;display:grid;place-items:center;color:#fff;box-shadow:0 0 0 2px rgba(90,240,160,.35),0 8px 20px rgba(22,163,74,.55)}
+.tb.center .ic svg{width:24px;height:24px}
+.tb.center span{color:#fff;font-weight:800}
+/* 悬浮 */
+.fabs{position:absolute;right:8px;bottom:96px;z-index:25;display:flex;flex-direction:column;gap:8px}
+.fab{width:42px;height:42px;border-radius:50%;background:rgba(8,24,58,.94);color:#fff;border:2px solid rgba(110,180,255,.35);display:grid;place-items:center;box-shadow:0 6px 14px rgba(0,0,0,.4);font-size:9px;font-weight:900}
+.fab:first-child{background:radial-gradient(circle at 35% 30%,#4fb4ff,#1668e3);border-color:rgba(180,230,255,.6)}
+.fab.evt{background:radial-gradient(circle,#ffb400,#c2410c 80%);border-color:#ffe08a;color:#fff}
+.fab svg{width:19px;height:19px}
+/* 抽屉 */
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:40}
+.drawer{position:absolute;left:0;top:0;bottom:0;width:262px;background:linear-gradient(180deg,#0a2352,#061632);z-index:50;padding:14px 12px;overflow-y:auto;box-shadow:10px 0 30px rgba(0,0,0,.6)}
+.drawer .d-item{display:flex;align-items:center;gap:10px;padding:11px 10px;border-radius:10px;font-weight:700;font-size:13.5px;color:#dbeaff;cursor:pointer}
+.drawer .d-item:hover,.drawer .d-item.active{background:rgba(47,140,255,.18);color:var(--cyan)}
+.drawer .d-item svg{width:18px;height:18px}
+.drawer .d-grp{font-size:11px;color:#7f9bc8;margin:12px 10px 4px;font-weight:700;letter-spacing:.5px}
+/* 弹窗 */
+.modal-mask{position:fixed;inset:0;background:rgba(0,0,0,.66);z-index:60;display:grid;place-items:center;padding:16px}
+.modal{width:100%;max-width:340px;background:linear-gradient(180deg,#10306a,#0a2050);border:1px solid rgba(110,180,255,.4);border-radius:16px;padding:16px;text-align:center}
+.reels{display:flex;gap:6px;justify-content:center;margin:10px 0}
+.reel{width:72px;height:72px;border-radius:12px;background:linear-gradient(180deg,#1a3f8a,#0b2255);border:1px solid rgba(125,211,252,.4);display:grid;place-items:center;font-size:24px;font-weight:900;color:var(--gold2)}
+/* 登录 */
+.auth{max-width:480px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding:22px 18px;background:radial-gradient(700px 400px at 80% 0%,rgba(37,99,235,.35),transparent 60%),linear-gradient(180deg,#081a3a,#030b1f)}
+.auth-brand{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:16px}
+.auth-card{background:linear-gradient(180deg,rgba(16,44,104,.92),rgba(9,27,70,.95));border:1px solid var(--line);border-radius:18px;padding:20px 16px}
+.auth-title{font-size:21px;font-weight:900;text-align:center}
+.auth-sub{text-align:center;color:var(--muted);font-size:12px;margin:4px 0 16px}
+.auth-foot{text-align:center;margin-top:14px;font-size:13px;color:var(--muted)}
+.auth-foot a{color:var(--cyan);font-weight:700}
+.a-top{display:flex;justify-content:flex-end;margin-bottom:8px}
+/* toast */
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:rgba(8,26,62,.96);border:1px solid var(--cyan);color:#fff;padding:10px 18px;border-radius:12px;font-weight:700;font-size:13px;z-index:99;opacity:0;transition:.22s;pointer-events:none;max-width:86%;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.tag-note{background:rgba(255,201,60,.1);border:1px dashed rgba(255,201,60,.45);color:#ffe9a8;border-radius:10px;padding:8px 10px;font-size:12px;line-height:1.6;margin-bottom:10px}
+.go{display:inline-flex;align-items:center;gap:4px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast"></div>
+<script>
+/* ================= 基础工具 ================= */
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => (Math.round(Number(n || 0) * 100) / 100).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+function toast(msg){ const el = $('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove('show'), 1900); }
+
+const STR = {
+  brand:'金莲国际|ရွှေကြာ',
+  home:'首页|ပင်မ', discount:'优惠|ပရိုမိုးရှင်း', invite:'邀请好友|ဖိတ်ခေါ်ရန်', reward:'奖励|ဆုလာဘ်', vip:'会员中心|အဖွဲ့ဝင်',
+  login:'登录|လော့ဂ်အင်', register:'注册|စာရင်းသွင်း', logout:'退出登录|ထွက်ရန်', deposit:'充值|ငွေဖြည့်', withdraw:'提款|ငွေထုတ်',
+  download:'下载APP|App ဒေါင်းလုဒ်', menu:'菜单|မီနူး', balance:'余额|လက်ကျန်ငွေ',
+  games:'游戏大厅|ဂိမ်းခန်းမ', wallet:'钱包|ပိုက်ဆံအိတ်', records:'投注记录|လောင်းကစားမှတ်တမ်း', agent:'代理中心|အေးဂျင့်စင်တာ',
+  promo:'优惠活动|ပရိုမိုးရှင်း', rewards:'奖励中心|ဆုလာဘ်စင်တာ', vipcenter:'会员中心|အဖွဲ့ဝင်စင်တာ', security:'安全中心|လုံခြုံရေးစင်တာ',
+  admin:'管理后台|စီမံခန့်ခွဲမှု', downloadPage:'下载APP|App ဒေါင်းလုဒ်',
+  all:'全部|အားလုံး', sports:'体育|အားကစား', slot:'电子游艺|အီလက်ထရောနစ်', fish:'捕鱼|ငါးဖမ်း', poker:'棋牌|ဖဲချပ်', scratch:'刮刮乐|ခြစ်ကား', hot:'热门|ဟော့',
+  more:'更多|နောက်ထပ်', viewAll:'查看全部|အားလုံးကြည့်', submit:'提交|တင်သွင်း', save:'保存|သိမ်းဆည်း', copy:'复制|ကူးယူ', copied:'已复制|ကူးယူပြီး',
+  amount:'金额|ငွေပမာဏ', confirm:'确认|အတည်ပြု', cancel:'取消|ပယ်ဖျက်', claimed:'已领取|ရရှိပြီး', claim:'领取|ရယူ', locked:'未解锁|မဖွင့်ရသေး',
+  demoToast:'演示环境 · 模拟操作|ဒီမိုပတ်ဝန်းကျင် · စမ်းသပ်လုပ်ဆောင်မှု', saved:'已保存|သိမ်းဆည်းပြီး', ongoing:'进行中|လုပ်ဆောင်နေသည်',
+  thTime:'时间', thType:'类型', thAmount:'金额', thStatus:'状态', thOrder:'订单号', thBonus:'赠送', thChannel:'通道', thFee:'手续费', thMethod:'方式',
+  firstDeposit:'首存加送 20%', limitNote:'单笔最低 100，最高 50,000，每日最高 200,000', demoPayNote:'演示环境，不会产生真实扣款。',
+  kbzTitle:'KBZPay 扫码 / 转账支付', kbzPayee:'收款户名', kbzPayeeV:'金莲国际 GOLDEN LOTUS', kbzPhone:'KBZPay 手机号', kbzPhoneV:'09 750 123 456',
+  kbzMmk:'应付缅币 (MMK)', kbzRate:'参考汇率 1 : 300', kbzConfirm:'我已完成支付 · 确认到账', kbzNote:'打开 KBZPay 扫一扫或转账至上方手机号，备注订单号；演示环境不会真实扣款。',
+  depositOk:'充值到账，已自动上分|ငွေဖြည့်ပြီး အကောင့်ထဲ ထည့်ပြီးပါပြီ', withdrawOk:'提款申请已提交，等待审核|ငွေထုတ်တောင်းခံမှု တင်ပြီးပါပြီ',
+  invalidAmt:'金额不对|ငွေပမာဏ မှားနေသည်', pwdMismatch:'两次密码不一致|စကားဝှက် နှစ်ခု မတူပါ', registerOk:'注册成功，已绑定上级邀请码|စာရင်းသွင်းပြီးပါပြီ', loginOk:'登录成功|လော့ဂ်အင် အောင်မြင်သည်',
+  navMain:'主要', navFin:'资金', navGrow:'代理与运营', navAcc:'账户',
+  teamsPlNote:'正数表示下级盈利，负数表示下级亏损；下级输赢就是上级的账面。', adminTitle:'虚拟币管理后台（上分 / 下分）', adminSub:'演示：直接调整会员虚拟币余额，每次操作写流水日志',
+  adminIn:'上分 +', adminOut:'下分 −', adminLog:'操作日志', adminOkIn:'已上分', adminOkOut:'已下分', adminBad:'金额不对或余额不足',
+  adminOpr:'admin01', adminNote:'正数为上分，负数为下分；每次操作都会写入日志。'
+};
+const S = {
+  lang: 'zh', logged: false,
+  user: {name:'Demo888', vip:'VIP4', invite:'GL8888', initial:'D', realname:'杨小满', phone:'+95 9 750 *** 888', email:'demo***@goldenlotus.com'},
+  pinSet: false, realnameEditable: false, paused: false,
+  balance: 28650, depositTotal: 18600, withdrawTotal: 7940, effectiveBet: 125800, points: 1280, diamonds: 1260,
+  vcoin: 1250.00, ewallet: 0,
+  banks: [{bank:'KBZ Bank', no:'**** **** 1234', holder:'YANG WENYUAN', def:true}, {bank:'CB Bank', no:'**** **** 8890', holder:'YANG WENYUAN', def:false}],
+  links: [{code:'GL8888-A23', url:'https://gl.demo/r/GL8888-A23', time:'2026-12-18 11:10', invited:3}],
+  withdrawals: [
+    {order:'W20261218001', time:'2026-12-18 10:20', method:'KBZ Bank', amt:800, fee:5, st:'reviewing'},
+    {order:'W20261217009', time:'2026-12-17 21:05', method:'USDT', amt:1500, fee:7.5, st:'approved'}
+  ],
+  deposits: [
+    {order:'D20261218003', time:'2026-12-18 10:02', ch:'KBZPay', amt:1000, bonus:200, st:'approved'},
+    {order:'D20261217011', time:'2026-12-17 19:40', ch:'KBZPay', amt:500, bonus:100, st:'approved'}
+  ],
+  fav: {}, claimed: {weekly:false, monthly:false, upgrade:false, rescue:false},
+  ui: {}, drawer: false,
+  admMembers: [
+    {name:'Demo888', phone:'+95 9 750 *** 888', balance:28650, vcoin:1250.00, st:'active', me:true},
+    {name:'mgthu993', phone:'+95 9 421 *** 117', balance:8420, vcoin:320.50, st:'active'},
+    {name:'kyawwin77', phone:'+95 9 880 *** 204', balance:15600, vcoin:880.00, st:'active'},
+    {name:'nandar22', phone:'+95 9 331 *** 590', balance:620, vcoin:45.00, st:'frozen'},
+    {name:'zawlin88', phone:'+95 9 612 *** 733', balance:23100, vcoin:2100.25, st:'active'}
+  ],
+  admLogs: [
+    {time:'2026-12-18 11:42', user:'mgthu993', op:'in', amt:200, after:320.5, opr:'admin01'},
+    {time:'2026-12-18 10:15', user:'kyawwin77', op:'out', amt:120, after:880, opr:'admin01'}
+  ]
+};
+function t(k){ const v = STR[k]; if(!v) return k; const a = v.split('|'); return S.lang === 'zh' ? a[0] : (a[1] || a[0]); }
+function L(o){ return S.lang === 'zh' ? o.zh : o.my; }
+
+/* ================= 图标 ================= */
+const IC = {
+  home:'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
+  gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8"/><path d="M12 8S10 3 7.5 4.5 12 8 12 8zM12 8s2-5 4.5-3.5S12 8 12 8z"/>',
+  users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a3 3 0 0 0 3 3M17 6h3a3 3 0 0 1-3 3"/>',
+  crown:'<path d="M3 18h18l-2-10-4 4-3-6-3 6-4-4z"/>',
+  plus:'<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>',
+  down:'<line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/>',
+  up:'<line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/>',
+  wallet:'<path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/>',
+  shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+  game:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1"/><circle cx="15.5" cy="8.5" r="1"/><circle cx="8.5" cy="15.5" r="1"/><circle cx="15.5" cy="15.5" r="1"/>',
+  doc:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>',
+  download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+  headset:'<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>',
+  bell:'<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
+  card:'<rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>',
+  coin:'<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5h5M9 14.5h5"/>',
+  ticket:'<path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/>',
+  lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>',
+  copy:'<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+  search:'<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
+  globe:'<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+  chat:'<path d="M12 3C6.5 3 2 6.6 2 11c0 2.2 1.1 4.1 3 5.6-.2.9-.8 2.2-1.6 3 1.6-.1 3.2-.7 4.3-1.5.9.3 1.9.4 2.9.4 5.8 0 10.4-3.6 10.4-8S17.8 3 12 3z"/>',
+  tg:'<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>',
+  wa:'<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/>',
+  fb:'<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>'
+};
+const icon = (n, sz) => '<svg viewBox="0 0 24 24" width="' + (sz || 18) + '" height="' + (sz || 18) + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (IC[n] || '') + '</svg>';
+
+/* ================= 数据 ================= */
+const GAMES = [
+  {id:1, zh:'迦罗宝石2', my:'Garo Gems 2', cat:'slot', prov:'PG', code:'GARO 2', g1:'#f59e0b', g2:'#dc2626', tag:'JL', hot:true},
+  {id:2, zh:'非洲水牛', my:'African Buffalo', cat:'slot', prov:'PG', code:'BUFFALO', g1:'#7c2d12', g2:'#f59e0b', hot:true},
+  {id:3, zh:'奥林匹斯之门超神力', my:'Olympus Super Power', cat:'slot', prov:'PP', code:'OLYMPUS', g1:'#312e81', g2:'#7c3aed', hot:true},
+  {id:4, zh:'幸运金币', my:'Hit the Cash', cat:'slot', prov:'PG', code:'LUCKY COIN', g1:'#b91c1c', g2:'#fbbf24', tag:'JL', hot:true},
+  {id:5, zh:'3 奔锋野牛', my:'3 Royal Ox', cat:'slot', prov:'PP', code:'3 OX', g1:'#78350f', g2:'#f59e0b', tag:'JL', hot:true},
+  {id:6, zh:'黄金帝国', my:'Golden Empire', cat:'slot', prov:'JL', code:'GOLD EMPIRE', g1:'#92400e', g2:'#fde047', tag:'2000X', hot:true},
+  {id:7, zh:'1000奥林匹斯对决', my:'Olympus 1000', cat:'slot', prov:'PP', code:'1000 OLYMPUS', g1:'#1e1b4b', g2:'#f59e0b', tag:'JG', hot:true},
+  {id:8, zh:'聚宝盆豪华版', my:'Treasure Bowl Deluxe', cat:'slot', prov:'JL', code:'TREASURE', g1:'#b91c1c', g2:'#facc15', tag:'JL', hot:true},
+  {id:9, zh:'秦始皇', my:'Qin Shi Huang', cat:'slot', prov:'PG', code:'QIN', g1:'#450a0a', g2:'#b45309', hot:true},
+  {id:10, zh:'足球', my:'Football', cat:'sports', prov:'SABA', code:'SPORTS', g1:'#166534', g2:'#22c55e', hot:false},
+  {id:11, zh:'捕鱼大作战', my:'Fish Hunter', cat:'fish', prov:'JDB', code:'FISH', g1:'#0c4a6e', g2:'#22d3ee', hot:false},
+  {id:12, zh:'视频扑克', my:'Video Poker', cat:'poker', prov:'JDB', code:'POKER', g1:'#3b0764', g2:'#a855f7', hot:false},
+  {id:13, zh:'即开刮刮乐', my:'Scratch', cat:'scratch', prov:'JDB', code:'SCRATCH', g1:'#831843', g2:'#f472b6', hot:false}
+];
+const CATS = [['hot','hot'],['sports','sports'],['slot','slot'],['fish','fish'],['poker','poker'],['scratch','scratch']];
+const TEAM = [
+  {name:'mgthu993', level:'L1', dep:5600, bet:18400, pl:-2100, rebate:56},
+  {name:'kyawwin77', level:'L1', dep:12300, bet:40200, pl:1800, rebate:123},
+  {name:'nandar22', level:'L2', dep:3200, bet:9800, pl:640, rebate:32},
+  {name:'zawlin88', level:'L1', dep:8800, bet:32000, pl:-4500, rebate:88},
+  {name:'thuza99', level:'L1', dep:1500, bet:5200, pl:-300, rebate:15}
+];
+const BETS = [
+  {time:'2026-12-18 11:52', game:'奥林匹斯之门超神力', amt:20, win:0, valid:20},
+  {time:'2026-12-18 11:30', game:'幸运金币', amt:50, win:350, valid:50},
+  {time:'2026-12-18 11:02', game:'非洲水牛', amt:30, win:0, valid:30},
+  {time:'2026-12-18 10:41', game:'足球', amt:200, win:400, valid:200},
+  {time:'2026-12-18 10:15', game:'秦始皇', amt:25, win:0, valid:25}
+];
+const PL = [
+  {date:'2026-12-18', bet:325, win:750, pl:425},
+  {date:'2026-12-17', bet:1840, win:1120, pl:-720},
+  {date:'2026-12-16', bet:960, win:2580, pl:1620}
+];
+const RANK = {
+  profit:[['kyawwin77', 32400], ['mgthu993', 18600], ['zawlin88', 9200]],
+  deposit:[['kyawwin77', 12300], ['zawlin88', 8800], ['mgthu993', 5600]],
+  bet:[['kyawwin77', 40200], ['zawlin88', 32000], ['mgthu993', 18400]]
+};
+const INVITE_URL = location.origin + location.pathname + '?r=GL8888';
+
+/* ================= 路由 ================= */
+const AUTH = ['login','register','forgot'];
+function go(h){ location.hash = h; }
+function setTab(page, val){ S.ui[page] = val; render(); }
+function toggleLang(){ S.lang = S.lang === 'zh' ? 'my' : 'zh'; render(); }
+function parseHash(){ const p = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean); return {name: p[0] || 'home', arg: p[1] || ''}; }
+function doLogin(){ S.logged = true; toast(t('loginOk')); go('#/home'); }
+function doLogout(){ S.logged = false; go('#/login'); }
+function doRegister(){
+  const p1 = ($('rg-pwd') || {}).value || '', p2 = ($('rg-pwd2') || {}).value || '';
+  if(p1 && p2 && p1 !== p2){ toast(t('pwdMismatch')); return; }
+  const ag = $('rg-agree'); if(ag && !ag.checked){ toast(t('demoToast')); return; }
+  S.logged = true; toast(t('registerOk')); go('#/home');
+}
+function doReset(){ toast(S.lang === 'zh' ? '密码已重置（演示）' : 'စကားဝှက် ပြန်လည်သတ်မှတ်ပြီး'); go('#/login'); }
+function toggleDrawer(){ S.drawer = !S.drawer; render(); }
+function setDrawer(v){ S.drawer = v; render(); }
+
+/* ================= 通用片段 ================= */
+function tabbar(route){
+  const tdp = route === 'promo' && (S.ui.promo || 'activities') !== 'messages';
+  const tabs = [
+    ['home','home',t('home'),'',"go('#/home')"],
+    ['promo','gift',t('discount'),tdp ? ' active' : '', "setTab('promo','activities');go('#/promo')"],
+    ['agent','users',t('invite'),' center',"go('#/agent')"],
+    ['rewards','trophy',t('reward'),route === 'rewards' ? ' active' : '', "go('#/rewards')"],
+    ['vip','crown',t('vip'),route === 'vip' ? ' active' : '', "go('#/vip')"]
+  ];
+  return tabs.map(tb => tb[3] === ' center'
+    ? '<button class="tb center" onclick="' + tb[4] + '"><span class="ic">' + icon('users', 24) + '</span><span>' + tb[2] + '</span></button>'
+    : '<button class="tb' + tb[3] + '" onclick="' + tb[4] + '">' + icon(tb[1]) + '<span>' + tb[2] + '</span></button>').join('');
+}
+function header(){
+  return '<div class="mhead">' +
+    '<div class="top-app">' +
+      '<div class="appicon">GL</div>' +
+      '<div class="appmeta"><div class="appname">Golden Lotus</div><div class="stars">★★★★★</div></div>' +
+      '<button class="dlapp" onclick="go(\'#/download\')">' + t('download') + '</button>' +
+      '<button class="appx" onclick="toast(t(\'demoToast\'))">✕</button>' +
+    '</div>' +
+    '<div class="hd">' +
+      '<button class="burger" onclick="toggleDrawer()"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="16" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>' +
+      '<div class="logo" onclick="go(\'#/home\')"><b>GL</b><i>.com</i></div>' +
+      '<div class="a80">A80</div>' +
+      '<div class="hd-sp"></div>' +
+      '<button class="lang-btn" onclick="toggleLang()">' + (S.lang === 'zh' ? 'မြန်မာ' : '中文') + '</button>' +
+      (S.logged
+        ? '<button class="btn-login" onclick="go(\'#/deposit\')">+' + fmt(S.balance) + '</button>'
+        : '<button class="btn-login" onclick="go(\'#/login\')">' + t('login') + '</button><button class="btn-reg" onclick="go(\'#/register\')">' + t('register') + '<span class="reg-badge">+15888K</span></button>') +
+    '</div>' +
+  '</div>';
+}
+const NAV_GROUPS = [
+  ['navMain', [['home','home','home'],['games','game','games'],['promo','gift','promo'],['rewards','trophy','rewards'],['vip','crown','vipcenter']]],
+  ['navFin', [['wallet','wallet','wallet'],['deposit','plus','deposit'],['withdraw','down','withdraw'],['records','doc','records']]],
+  ['navGrow', [['agent','users','agent'],['download','download','downloadPage']]],
+  ['navAcc', [['security','shield','security'],['admin','coin','admin']]]
+];
+function drawer(route){
+  if(!S.drawer) return '';
+  let items = '<div class="drawer"><div class="logo" style="margin:4px 8px 8px"><b>GL</b><i>.com</i></div>';
+  NAV_GROUPS.forEach(g => {
+    items += '<div class="d-grp">' + t(g[0]) + '</div>';
+    g[1].forEach(it => { items += '<div class="d-item' + (route === it[0] ? ' active' : '') + '" onclick="setDrawer(false);go(\'#/' + it[0] + '\')">' + icon(it[1]) + '<span>' + t(it[2]) + '</span></div>'; });
+  });
+  items += '<div class="d-item" style="margin-top:10px" onclick="setDrawer(false);doLogout()">' + icon('logout') + '<span>' + t('logout') + '</span></div></div>';
+  return '<div class="mask" onclick="setDrawer(false)"></div>' + items;
+}
+function fabs(){
+  return '<div class="fabs">' +
+    '<button class="fab" onclick="setTab(\'promo\',\'support\');go(\'#/promo\')" title="CS">' + icon('chat', 18) + '</button>' +
+    '<button class="fab" onclick="toast(t(\'demoToast\'))" title="TG">' + icon('tg', 17) + '</button>' +
+    '<button class="fab evt" onclick="go(\'#/promo\')">EVENT</button>' +
+    '<button class="fab" onclick="toast(t(\'demoToast\'))" title="WA">' + icon('wa', 17) + '</button>' +
+    '<button class="fab" onclick="toast(t(\'demoToast\'))" title="FB">' + icon('fb', 17) + '</button>' +
+  '</div>';
+}
+function coverHTML(g){
+  return '<div class="cover" style="background:linear-gradient(140deg,' + g.g1 + ',' + g.g2 + ')"><span>' + esc(g.code) + '</span>' + (g.tag ? '<em class="jl">' + g.tag + '</em>' : '') + '<button class="fav' + (S.fav[g.id] ? ' on' : '') + '" onclick="event.stopPropagation();toggleFav(' + g.id + ')">♥</button></div>';
+}
+function toggleFav(id){ S.fav[id] = !S.fav[id]; render(); }
+function gameCard(g){ return '<div class="gitem" onclick="openGame(' + g.id + ')">' + coverHTML(g) + '<div class="gname">' + esc(L(g)) + '</div></div>'; }
+
+/* ================= 首页 ================= */
+function viewHome(){
+  const hot = GAMES.filter(g => g.hot);
+  let h = '<div class="actions">' +
+    '<button class="qa" onclick="go(\'#/deposit\')"><span class="qbadge">+20%</span>' + icon('plus', 22) + '<span>' + t('deposit') + '</span></button>' +
+    '<button class="qa alt" onclick="go(\'#/withdraw\')">' + icon('down', 22) + '<span>' + t('withdraw') + '</span></button>' +
+  '</div>';
+  h += '<div class="chips">' + CATS.map(c => '<button class="chip' + (c[0] === 'hot' ? ' active' : '') + '" onclick="goCat(\'' + c[0] + '\')">' + t(c[1]) + '</button>').join('') + '</div>';
+  h += '<div class="sec-h"><span>' + t('hot') + ' · ' + (S.lang === 'zh' ? '推荐游戏' : 'ဂိမ်းများ') + '</span><a onclick="go(\'#/games\')">' + t('viewAll') + ' →</a></div>';
+  h += '<div class="ggrid">' + hot.map(gameCard).join('') + '</div>';
+  h += '<div class="bigwin" onclick="toast(t(\'demoToast\'))"><div class="bw-l">BIG<br>WIN</div><div class="bw-n">¥104,607,025.66</div><span class="badge b-gold">JACKPOT</span></div>';
+  h += '<div class="qgrid4">' +
+    '<div class="qent" onclick="go(\'#/wallet\')">' + icon('wallet', 22) + '<span>' + t('wallet') + '</span></div>' +
+    '<div class="qent" onclick="go(\'#/agent\')">' + icon('users', 22) + '<span>' + t('agent') + '</span></div>' +
+    '<div class="qent" onclick="go(\'#/rewards\')">' + icon('gift', 22) + '<span>' + t('rewards') + '</span></div>' +
+    '<div class="qent" onclick="go(\'#/security\')">' + icon('shield', 22) + '<span>' + t('security') + '</span></div>' +
+  '</div>';
+  h += '<div class="card" style="margin-top:12px"><div class="card-t"><span>' + icon('bell', 16) + ' ' + (S.lang === 'zh' ? '公告' : 'ကြေညာချက်') + '</span></div>' +
+    '<div class="small muted" style="line-height:1.9">• ' + (S.lang === 'zh' ? '首存加送 20%，KBZPay 秒到账' : 'ပထမဆုံးငွေဖြည့် 20% ပိုရ၊ KBZPay ဖြင့် ချက်ချင်းရ') + '<br>• ' + (S.lang === 'zh' ? 'VIP 周奖励、月奖励每周一发' : 'VIP ဆုလာဘ်များ အပတ်စဉ် ထုတ်ပေးသည်') + '</div></div>';
+  return h;
+}
+function goCat(c){ S.ui.cat = c; go('#/games'); }
+function viewGames(){
+  const cat = S.ui.cat || 'hot', prov = S.ui.prov || 'all';
+  const provs = ['all'].concat(Array.from(new Set(GAMES.map(g => g.prov))));
+  const list = GAMES.filter(g => (cat === 'hot' ? g.hot : g.cat === cat) && (prov === 'all' || g.prov === prov));
+  let h = '<div class="tabs">' + CATS.map(c => '<button class="tab' + (cat === c[0] ? ' active' : '') + '" onclick="setTab(\'cat\',\'' + c[0] + '\')">' + t(c[1]) + '</button>').join('') + '</div>';
+  h += '<div class="chips">' + provs.map(p => '<button class="chip' + (prov === p ? ' active' : '') + '" onclick="setTab(\'prov\',\'' + p + '\')">' + (p === 'all' ? t('all') : p) + '</button>').join('') + '</div>';
+  h += '<div class="ggrid">' + (list.length ? list.map(gameCard).join('') : '<div class="muted small" style="grid-column:1/-1;text-align:center;padding:20px">—</div>') + '</div>';
+  h += '<div class="tag-note" style="margin-top:12px">' + (S.lang === 'zh' ? '白标游戏接口演示：余额查询 → 登录 → 转入 → 转出 → 查询转账状态' : 'White-label API: balance → login → transfer in → transfer out → status') + '</div>';
+  return h;
+}
+function openGame(id){
+  const g = GAMES.find(x => x.id === id); if(!g) return;
+  S.ui.game = id; S.ui.spin = null; render();
+}
+function closeGame(){ S.ui.game = null; render(); }
+function spin(){
+  if(S.balance < 10){ toast(t('invalidAmt')); return; }
+  S.balance -= 10; S.effectiveBet += 10;
+  const syms = ['7', '★', '♦', '♠', '♥', '♣'];
+  const res = [0, 1, 2].map(() => syms[Math.floor(Math.random() * syms.length)]);
+  const win = res[0] === res[1] && res[1] === res[2] ? 500 : (res[0] === res[1] || res[1] === res[2] ? 20 : 0);
+  S.balance += win;
+  S.ui.spin = {res: res, win: win};
+  toast(win > 0 ? '+' + win : (S.lang === 'zh' ? '未中奖' : 'မထီပေါက်'));
+  render();
+}
+
+/* ================= 登录/注册/忘记密码 ================= */
+function viewAuth(name){
+  let body = '';
+  if(name === 'register'){
+    body = '<div class="auth-title">' + t('register') + '</div><div class="auth-sub">' + (S.lang === 'zh' ? '填写信息并绑定上级邀请码' : 'မိမိအချက်အလက်ဖြည့်ပြီး ဖိတ်ခေါ်ကုဒ်ထည့်ပါ') + '</div>' +
+      '<form onsubmit="event.preventDefault();doRegister()">' +
+      '<div class="field"><label>Username</label><input class="input" id="rg-user" placeholder="demo999"></div>' +
+      '<div class="field"><label>Password</label><input class="input" id="rg-pwd" type="password" placeholder="••••••"></div>' +
+      '<div class="field"><label>Confirm password</label><input class="input" id="rg-pwd2" type="password" placeholder="••••••"></div>' +
+      '<div class="field"><label>' + (S.lang === 'zh' ? '真实姓名' : 'အမည်ရင်း') + '</label><input class="input" id="rg-name" placeholder="Yang Wenyuan"></div>' +
+      '<div class="field"><label>Mobile number</label><div class="row" style="flex-wrap:nowrap;gap:6px"><span style="flex:0 0 auto;padding:10px 8px;border:1px solid rgba(125,211,252,.35);border-radius:11px;background:rgba(47,140,255,.12);font-weight:800;color:#9bd4ff;font-size:13px">MM+95</span><input class="input" id="rg-phone" placeholder="9 xxx xxx xxx"></div></div>' +
+      '<div class="field"><label>' + (S.lang === 'zh' ? '邀请码' : 'ဖိတ်ခေါ်ကုဒ်') + '</label><input class="input" id="rg-inv" value="GL8888"><div class="hint gold" style="margin-top:4px">✓ ' + (S.lang === 'zh' ? '已绑定上级：VIP888' : 'အထက်လူကြီး VIP888 ချိတ်ဆက်ပြီး') + '</div></div>' +
+      '<label class="row small muted" style="margin:4px 0 14px;gap:8px;align-items:flex-start"><input type="checkbox" id="rg-agree" checked style="margin-top:3px"><span>' + (S.lang === 'zh' ? '我已满 18 周岁，同意 Terms & Conditions / Privacy Policy / Betting Rules' : 'အသက် 18 ပြည့်ပြီး Terms & Conditions / Privacy Policy / Betting Rules ကို သဘောတူသည်') + '</span></label>' +
+      '<button class="btn btn-green btn-block" type="submit">' + t('register') + '</button></form>' +
+      '<div class="auth-foot"><a href="#/login">← ' + t('login') + '</a></div>';
+  } else if(name === 'forgot'){
+    const tab = S.ui.forgot || 'phone';
+    body = '<div class="auth-title">' + (S.lang === 'zh' ? '忘记密码' : 'စကားဝှက်မေ့နေသည်') + '</div><div class="auth-sub">' + (S.lang === 'zh' ? '通过手机号或邮箱验证码重置' : 'ဖုန်း သို့မဟုတ် အီးမေးလ်ဖြင့် အတည်ပြုပါ') + '</div>' +
+      '<div class="tabs"><button class="tab' + (tab === 'phone' ? ' active' : '') + '" onclick="setTab(\'forgot\',\'phone\')">' + (S.lang === 'zh' ? '手机验证' : 'ဖုန်း') + '</button><button class="tab' + (tab === 'email' ? ' active' : '') + '" onclick="setTab(\'forgot\',\'email\')">' + (S.lang === 'zh' ? '邮箱验证' : 'အီးမေးလ်') + '</button></div>' +
+      '<form onsubmit="event.preventDefault();doReset()">' +
+      '<div class="field"><label>' + (tab === 'phone' ? 'Mobile number' : 'Email') + '</label><input class="input" placeholder="' + (tab === 'phone' ? '+95 9 xxx xxx xxx' : 'name@mail.com') + '"></div>' +
+      '<div class="field"><label>' + (S.lang === 'zh' ? '验证码' : 'အတည်ပြုကုဒ်') + '</label><div class="row"><input class="input" placeholder="888888"><button type="button" class="btn btn-ghost btn-sm" onclick="toast(t(\'demoToast\'))">' + (S.lang === 'zh' ? '获取验证码' : 'ကုဒ်ယူရန်') + '</button></div></div>' +
+      '<div class="field"><label>' + (S.lang === 'zh' ? '新密码' : 'စကားဝှက်အသစ်') + '</label><input class="input" type="password"></div>' +
+      '<div class="field"><label>Confirm password</label><input class="input" type="password"></div>' +
+      '<button class="btn btn-blue btn-block" type="submit">' + t('submit') + '</button></form>' +
+      '<div class="auth-foot"><a href="#/login">← ' + t('login') + '</a></div>';
+  } else {
+    body = '<div class="auth-title">' + t('login') + '</div><div class="auth-sub">Golden Lotus · ' + (S.lang === 'zh' ? '缅中双语演示' : 'မြန်မာ-တရုတ် ဒီမို') + '</div>' +
+      '<form onsubmit="event.preventDefault();doLogin()">' +
+      '<div class="field"><label>Username</label><input class="input" id="lg-user" value="demo888"></div>' +
+      '<div class="field"><label>Password</label><input class="input" id="lg-pwd" type="password" value="123456"></div>' +
+      '<div class="row between" style="margin-bottom:12px"><span class="hint">' + (S.lang === 'zh' ? '演示账号已预填' : 'ဒီမိုအကောင့် ဖြည့်ထားပြီး') + '</span><a class="hint cyan" href="#/forgot" style="font-weight:700">' + (S.lang === 'zh' ? '忘记密码？' : 'စကားဝှက်မေ့?') + '</a></div>' +
+      '<button class="btn btn-blue btn-block" type="submit">' + t('login') + '</button></form>' +
+      '<div class="auth-foot"><a href="#/register">' + (S.lang === 'zh' ? '没有账号？立即注册' : 'အကောင့်မရှိဘူးလား? စာရင်းသွင်းပါ') + '</a></div>';
+  }
+  return '<div class="auth"><div class="a-top"><button class="lang-btn" onclick="toggleLang()">' + (S.lang === 'zh' ? 'မြန်မာ' : '中文') + '</button></div>' +
+    '<div class="auth-brand"><div class="logo" style="font-size:26px"><b style="font-size:30px">GL</b><i style="font-size:17px">.com</i></div></div>' +
+    '<div class="auth-card">' + body + '</div></div>';
+}
+
+/* ================= 充值 KBZPay ================= */
+function pickPay(p){ S.ui.pay = p; render(); }
+function setDepAmt(v){ const el = $('dep-amt'); if(el) el.value = v; const m = $('kbz-mmk'); if(m) m.textContent = 'MMK ' + fmt(v * 300); }
+function fakeQr(){
+  let s = 7, out = '';
+  const rnd = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+  for(let y = 0; y < 21; y++) for(let x = 0; x < 21; x++){
+    if((x < 7 && y < 7) || (x > 13 && y < 7) || (x < 7 && y > 13)) continue;
+    if(rnd() > 0.52) out += '<rect x="' + x + '" y="' + y + '" width="1" height="1"/>';
+  }
+  const finder = (px, py) => '<rect x="' + px + '" y="' + py + '" width="7" height="7"/><rect x="' + (px + 1) + '" y="' + (py + 1) + '" width="5" height="5" fill="#fff"/><rect x="' + (px + 2) + '" y="' + (py + 2) + '" width="3" height="3"/>';
+  return '<svg viewBox="0 0 21 21" width="100%" height="100%" shape-rendering="crispEdges" fill="#0b1f4d"><rect width="21" height="21" fill="#fff"/>' + out + finder(0, 0) + finder(14, 0) + finder(0, 14) + '</svg>';
+}
+function doDeposit(){
+  const pay = S.ui.pay || 'kbz';
+  const amt = parseFloat(($('dep-amt') || {}).value || '0');
+  if(!(amt >= 100 && amt <= 50000)){ toast(t('invalidAmt')); return; }
+  const bonus = Math.round(amt * 0.2 * 100) / 100;
+  S.balance += amt + bonus; S.depositTotal += amt;
+  S.deposits.unshift({order:'D' + String(Date.now()).slice(-9), time:'2026-12-18 12:00', ch:pay === 'kbz' ? 'KBZPay' : (pay === 'wav' ? 'WavePay' : (pay === 'bank' ? '银行转账' : '微信支付')), amt:amt, bonus:bonus, st:'approved'});
+  toast(t('depositOk')); render();
+}
+function viewDeposit(){
+  const pay = S.ui.pay || 'kbz';
+  const methods = [['kbz', 'KBZPay', 'icon'], ['wav', 'WavePay', 'icon'], ['bank', S.lang === 'zh' ? '银行转账' : 'ဘဏ်ငွေလွှဲ', 'card'], ['wechat', S.lang === 'zh' ? '微信支付' : 'WeChat Pay', 'chat']];
+  let h = '<div class="stats"><div class="stat"><div class="k">' + icon('wallet', 14) + t('balance') + '</div><div class="v gold">' + fmt(S.balance) + '</div></div><div class="stat"><div class="k">' + icon('coin', 14) + (S.lang === 'zh' ? '累计充值' : 'စုစုပေါင်းငွေဖြည့်') + '</div><div class="v">' + fmt(S.depositTotal) + '</div></div></div>';
+  h += '<div class="card"><div class="card-t"><span>' + t('deposit') + '</span><span class="badge b-gold">+20%</span></div>';
+  h += '<div class="pay-grid">' + methods.map(m => '<div class="pm' + (pay === m[0] ? ' active' : '') + '" onclick="pickPay(\'' + m[0] + '\')"><div class="ic">' + (m[0] === 'kbz' ? 'KBZ' : (m[0] === 'wav' ? 'WAVE' : '¥')) + '</div><span>' + m[1] + '</span></div>').join('') + '</div>';
+  if(pay === 'kbz'){
+    h += '<div class="kbz"><div class="kbz-h"><div class="ic" style="width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#0066ff,#00b3ff);display:grid;place-items:center;color:#fff;font-weight:900;font-size:10px">KBZ<br>Pay</div><span>' + t('kbzTitle') + '</span></div>' +
+      '<div class="kbz-row"><span>' + t('kbzPayee') + '</span><b>' + t('kbzPayeeV') + '</b></div>' +
+      '<div class="kbz-row"><span>' + t('kbzPhone') + '</span><b>' + t('kbzPhoneV') + '</b></div>' +
+      '<div class="kbz-row"><span>' + t('kbzMmk') + '</span><b id="kbz-mmk">MMK ' + fmt(300000) + '</b></div>' +
+      '<div class="kbz-row"><span>' + t('kbzRate') + '</span><b>1 CNY = 300 MMK</b></div>' +
+      '<div class="qr">' + fakeQr() + '</div><div class="hint tiny">' + t('kbzNote') + '</div></div>';
+  }
+  h += '<div class="field"><label>' + t('amount') + (S.lang === 'zh' ? '（CNY）' : ' (CNY)') + '</label><input class="input" id="dep-amt" type="number" min="100" max="50000" value="1000"></div>';
+  h += '<div class="quick">' + [100, 300, 500, 1000, 5000].map(v => '<button onclick="setDepAmt(' + v + ')">' + v + '</button>').join('') + '</div>';
+  h += '<div class="hint" style="margin-bottom:4px">• ' + t('firstDeposit') + '：' + (S.lang === 'zh' ? '首存送 20%，最高 8,888' : '20% ပိုရ၊ အများဆုံး 8,888') + '</div>' +
+    '<div class="hint" style="margin-bottom:4px">• ' + t('limitNote') + '</div>' +
+    '<div class="hint" style="margin-bottom:12px">• ' + t('demoPayNote') + '</div>' +
+    '<button class="btn btn-blue btn-block" onclick="doDeposit()">' + icon('plus', 16) + '<span>' + (pay === 'kbz' ? t('kbzConfirm') : (S.lang === 'zh' ? '立即支付' : 'ယခုပေးချေပါ')) + '</span></button></div>';
+  h += '<div class="card"><div class="card-t"><span>' + (S.lang === 'zh' ? '最近充值' : 'မကြာသေးမီ ငွေဖြည့်') + '</span></div><div class="tbl-wrap"><table class="tbl"><thead><tr><th>' + t('thTime') + '</th><th>' + t('thChannel') + '</th><th>' + t('thAmount') + '</th><th>' + t('thBonus') + '</th><th>' + t('thStatus') + '</th></tr></thead><tbody>' +
+    S.deposits.map(d => '<tr><td>' + d.time + '</td><td>' + d.ch + '</td><td>' + fmt(d.amt) + '</td><td class="gold">+' + fmt(d.bonus) + '</td><td><span class="badge b-green">' + (S.lang === 'zh' ? '已到账' : 'ရောက်ပြီး') + '</span></td></tr>').join('') + '</tbody></table></div></div>';
+  return h;
+}
+
+/* ================= 提现 ================= */
+function doWithdraw(){
+  const amt = parseFloat(($('wd-amt') || {}).value || '0');
+  if(!(amt >= 100 && amt <= 50000) || amt > S.balance){ toast(t('invalidAmt')); return; }
+  S.balance -= amt;
+  S.withdrawals.unshift({order:'W' + String(Date.now()).slice(-9), time:'2026-12-18 12:05', method:($('wd-m') || {}).value || 'KBZ Bank', amt:amt, fee:Math.max(5, Math.round(amt * 0.005 * 10) / 10), st:'reviewing'});
+  toast(t('withdrawOk')); render();
+}
+function viewWithdraw(){
+  const need = S.depositTotal || 1, done = Math.min(S.effectiveBet, need), prog = Math.min(100, S.effectiveBet / need * 100), met = prog >= 100;
+  let h = '<div class="card"><div class="card-t"><span>' + t('withdraw') + '</span></div>' +
+    '<div class="field"><label>' + t('thMethod') + '</label><select class="input" id="wd-m"><option>KBZ Bank</option><option>WavePay</option><option>USDT (TRC20)</option></select></div>' +
+    '<div class="field"><label>' + t('amount') + '</label><input class="input" id="wd-amt" type="number" value="500"><div class="hint" style="margin-top:4px">' + (S.lang === 'zh' ? '可提现余额' : 'ထုတ်နိုင်သောငွေ') + '：<span class="gold">' + fmt(S.balance) + '</span></div></div>' +
+    '<div class="card" style="background:rgba(255,255,255,.03);margin-bottom:10px;padding:10px"><div class="row between" style="margin-bottom:6px"><span class="small">' + (S.lang === 'zh' ? '流水要求' : 'လောင်းကစားလိုအပ်ချက်') + '</span><span class="badge ' + (met ? 'b-green' : 'b-gold') + '">' + (met ? (S.lang === 'zh' ? '已达标' : 'ပြည့်မီ') : (S.lang === 'zh' ? '未达标' : 'မပြည့်မီ')) + ' ' + prog.toFixed(0) + '%</span></div><div class="progress"><i style="width:' + prog.toFixed(1) + '%"></i></div><div class="hint tiny" style="margin-top:6px">' + fmt(done) + ' / ' + fmt(need) + '</div></div>' +
+    '<div class="hint" style="margin-bottom:4px">• ' + (S.lang === 'zh' ? '手续费 0.5%，最低 5 元' : 'လုပ်ခ 0.5%၊ အနည်းဆုံး 5') + '</div><div class="hint" style="margin-bottom:12px">• ' + (S.lang === 'zh' ? '单笔最低 100，最高 50,000，1–30 分钟到账' : 'အနည်းဆုံး 100၊ အများဆုံး 50,000') + '</div>' +
+    '<button class="btn btn-gold btn-block" onclick="doWithdraw()">' + icon('down', 16) + '<span>' + (S.lang === 'zh' ? '提交提款申请' : 'ငွေထုတ်တောင်းခံရန်') + '</span></button></div>';
+  h += '<div class="card"><div class="card-t"><span>' + (S.lang === 'zh' ? '提款记录' : 'ငွေထုတ်မှတ်တမ်း') + '</span></div><div class="tbl-wrap"><table class="tbl"><thead><tr><th>' + t('thOrder') + '</th><th>' + t('thMethod') + '</th><th>' + t('thAmount') + '</th><th>' + t('thFee') + '</th><th>' + t('thStatus') + '</th></tr></thead><tbody>' +
+    S.withdrawals.map(w => '<tr><td>' + w.order + '</td><td>' + w.method + '</td><td>' + fmt(w.amt) + '</td><td>' + fmt(w.fee) + '</td><td>' + (w.st === 'approved' ? '<span class="badge b-green">' + (S.lang === 'zh' ? '已到账' : 'ရောက်ပြီး') + '</span>' : '<span class="badge b-gold">' + (S.lang === 'zh' ? '审核中' : 'စစ်ဆေးနေသည်') + '</span>') + '</td></tr>').join('') + '</tbody></table></div></div>';
+  return h;
+}
+
+/* ================= 钱包 ================= */
+function setDefBank(i){ S.banks.forEach((b, j) => b.def = (j === i)); toast(t('saved')); render(); }
+function delBank(i){ S.banks.splice(i, 1); if(S.banks.length && !S.banks.some(b => b.def)) S.banks[0].def = true; toast(t('saved')); render(); }
+function addBank(){
+  const bank = ($('bk-name') || {}).value || 'KBZ Bank';
+  const no = (($('bk-no') || {}).value || '').trim();
+  if(no.length < 4){ toast(t('invalidAmt')); return; }
+  S.banks.push({bank:bank, no:'**** **** ' + no.slice(-4), holder:S.user.realname, def:S.banks.length === 0}); toast(t('saved')); render();
+}
+function viewWallet(){
+  let h = '<div class="stats">' +
+    '<div class="stat" style="border-color:rgba(255,201,60,.4)"><div class="k">' + icon('wallet', 14) + (S.lang === 'zh' ? '主钱包' : 'ပင်မပိုက်ဆံအိတ်') + '</div><div class="v gold">' + fmt(S.balance) + '</div></div>' +
+    '<div class="stat"><div class="k">' + icon('coin', 14) + 'USDT / ' + (S.lang === 'zh' ? '虚拟币' : 'ဗယ်လ်ကျူယယ်') + '</div><div class="v">' + S.vcoin.toFixed(2) + '</div></div>' +
+    '<div class="stat"><div class="k">' + icon('card', 14) + (S.lang === 'zh' ? '电子钱包' : 'အီလက်ထရောနစ်ပိုက်ဆံအိတ်') + '</div><div class="v">' + fmt(S.ewallet) + '</div></div>' +
+    '<div class="stat"><div class="k">' + icon('card', 14) + (S.lang === 'zh' ? '绑定银行卡' : 'ဘဏ်ကတ်') + '</div><div class="v">' + S.banks.length + '</div></div></div>';
+  h += '<div class="card"><div class="card-t"><span>' + (S.lang === 'zh' ? '银行卡账户' : 'ဘဏ်ကတ်အကောင့်') + '</span></div>' +
+    S.banks.map((b, i) => '<div class="list-item"><div class="dot"></div><div style="flex:1"><b>' + esc(b.bank) + '</b> <span class="small muted">' + esc(b.no) + '</span><div class="tiny muted">' + esc(b.holder) + (b.def ? ' · <span class="gold">' + (S.lang === 'zh' ? '默认' : 'ပုံမှန်') + '</span>' : '') + '</div></div>' + (b.def ? '' : '<button class="btn btn-ghost btn-sm" onclick="setDefBank(' + i + ')">' + (S.lang === 'zh' ? '设为默认' : 'ပုံမှန်ထားရန်') + '</button>') + '<button class="btn btn-ghost btn-sm" onclick="delBank(' + i + ')">' + (S.lang === 'zh' ? '删除' : 'ဖျက်') + '</button></div>').join('') +
+    '<div class="row" style="margin-top:10px;gap:6px;flex-wrap:wrap"><select class="input" id="bk-name" style="flex:1;min-width:110px"><option>KBZ Bank</option><option>CB Bank</option><option>AYA Bank</option></select><input class="input" id="bk-no" placeholder="' + (S.lang === 'zh' ? '银行卡号' : 'ကတ်နံပါတ်') + '" style="flex:1;min-width:120px"><button class="btn btn-blue btn-sm" onclick="addBank()">' + (S.lang === 'zh' ? '添加' : 'ထည့်') + '</button></div></div>';
+  h += '<div class="row" style="gap:8px"><button class="btn btn-blue" style="flex:1" onclick="go(\'#/deposit\')">' + t('deposit') + '</button><button class="btn btn-ghost" style="flex:1" onclick="go(\'#/withdraw\')">' + t('withdraw') + '</button></div>';
+  return h;
+}
+
+/* ================= 投注/记录 ================= */
+function viewRecords(){
+  const tab = S.ui.records || 'bet';
+  let h = '<div class="tabs">' + [['bet', S.lang === 'zh' ? '投注记录' : 'လောင်းကစား'], ['game', S.lang === 'zh' ? '游戏记录' : 'ဂိမ်း'], ['pl', S.lang === 'zh' ? '盈亏记录' : 'အမြတ်အရှုံး'], ['eff', S.lang === 'zh' ? '有效投注' : 'ထိရောက်လောင်းကြေး']].map(x => '<button class="tab' + (tab === x[0] ? ' active' : '') + '" onclick="setTab(\'records\',\'' + x[0] + '\')">' + x[1] + '</button>').join('') + '</div>';
+  if(tab === 'bet'){
+    h += '<div class="card"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>' + t('thTime') + '</th><th>' + (S.lang === 'zh' ? '游戏' : 'ဂိမ်း') + '</th><th>' + t('thAmount') + '</th><th>' + (S.lang === 'zh' ? '派彩' : 'ဆုငွေ') + '</th><th>' + (S.lang === 'zh' ? '有效投注' : 'ထိရောက်') + '</th></tr></thead><tbody>' +
+      BETS.map(b => '<tr><td>' + b.time + '</td><td>' + b.game + '</td><td>' + fmt(b.amt) + '</td><td class="' + (b.win > 0 ? 'green' : 'muted') + '">' + fmt(b.win) + '</td><td>' + fmt(b.valid) + '</td></tr>').join('') + '</tbody></table></div></div>';
+  } else if(tab === 'game'){
+    h += '<div class="card"><div class="card-t"><span>' + (S.lang === 'zh' ? '最近游戏记录' : 'မကြာသေးမီ ဂိမ်းမှတ်တမ်း') + '</span></div>' +
+      BETS.slice(0, 3).map(b => '<div class="list-item"><div class="dot"></div><div style="flex:1"><b>' + b.game + '</b><div class="tiny muted">' + b.time + '</div></div><span class="badge ' + (b.win > 0 ? 'b-green' : 'b-gray') + '">' + (b.win > 0 ? 'WIN +' + fmt(b.win) : 'LOSE -' + fmt(b.amt)) + '</span></div>').join('') + '</div>';
+  } else if(tab === 'pl'){
+    h += '<div class="card"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th>' + t('thAmount') + '</th><th>Win</th><th>P/L</th></tr></thead><tbody>' +
+      PL.map(p => '<tr><td>' + p.date + '</td><td>' + fmt(p.bet) + '</td><td>' + fmt(p.win) + '</td><td class="' + (p.pl >= 0 ? 'green' : 'red') + '">' + (p.pl >= 0 ? '+' : '') + fmt(p.pl) + '</td></tr>').join('') + '</tbody></table></div></div>';
+  } else {
+    h += '<div class="stats"><div class="stat"><div class="k">' + (S.lang === 'zh' ? '今日有效投注' : 'ယနေ့') + '</div><div class="v">' + fmt(3250) + '</div></div><div class="stat"><div class="k">' + (S.lang === 'zh' ? '累计有效投注' : 'စုစုပေါင်း') + '</div><div class="v cyan">' + fmt(S.effectiveBet) + '</div></div></div>' +
+      '<div class="card"><div class="hint">' + (S.lang === 'zh' ? '有效投注只统计已结算注单，用于 VIP 升级与提现流水计算。' : 'ထိရောက်လောင်းကြေးသည် ချေပြီးသော ကြေးများကိုသာ ရေတွက်သည်။') + '</div></div>';
+  }
+  return h;
+}
+
+/* ================= 代理与团队 ================= */
+function copyTxt(txt){ try { navigator.clipboard.writeText(txt); } catch(e){} toast(t('copied')); }
+function genLink(){
+  const code = 'GL8888-' + String.fromCharCode(65 + S.links.length) + Math.floor(Math.random() * 90 + 10);
+  S.links.push({code:code, url:'https://gl.demo/r/' + code, time:'2026-12-18 12:10', invited:0}); toast(t('saved')); render();
+}
+function delLink(i){ S.links.splice(i, 1); toast(t('saved')); render(); }
+function viewAgent(){
+  const tab = S.ui.agent || 'team';
+  const teamDep = TEAM.reduce((a, b) => a + b.dep, 0), teamBet = TEAM.reduce((a, b) => a + b.bet, 0), teamPl = TEAM.reduce((a, b) => a + b.pl, 0), teamRb = TEAM.reduce((a, b) => a + b.rebate, 0);
+  let h = '<div class="card"><div class="row between wrap"><div><div class="small muted">' + (S.lang === 'zh' ? '代理等级' : 'အေးဂျင့်အဆင့်') + '</div><div style="font-size:20px;font-weight:900" class="gold">L2 · ' + (S.lang === 'zh' ? '代理' : 'အေးဂျင့်') + '</div></div><span class="badge b-cyan">' + (S.lang === 'zh' ? '邀请码' : 'ကုဒ်') + '：' + S.user.invite + '</span></div>' +
+    '<div class="row" style="margin-top:10px;gap:6px"><input class="input" value="' + esc(INVITE_URL) + '" readonly style="flex:1;font-size:12px"><button class="btn btn-blue btn-sm" onclick="copyTxt(\'' + INVITE_URL + '\')">' + t('copy') + '</button></div></div>';
+  h += '<div class="stats"><div class="stat"><div class="k">' + (S.lang === 'zh' ? '下级人数' : 'အောက်လက်ငယ်') + '</div><div class="v">' + TEAM.length + '</div></div><div class="stat"><div class="k">' + (S.lang === 'zh' ? '团队充值' : 'အဖွဲ့ငွေဖြည့်') + '</div><div class="v">' + fmt(teamDep) + '</div></div><div class="stat"><div class="k">' + (S.lang === 'zh' ? '团队投注' : 'အဖွဲ့လောင်းကြေး') + '</div><div class="v">' + fmt(teamBet) + '</div></div><div class="stat"><div class="k">' + (S.lang === 'zh' ? '团队盈亏' : 'အဖွဲ့အမြတ်အရှုံး') + '</div><div class="v ' + (teamPl >= 0 ? 'green' : 'red') + '">' + (teamPl >= 0 ? '+' : '') + fmt(teamPl) + '</div></div></div>';
+  h += '<div class="card"><div class="card-t"><span>' + (S.lang === 'zh' ? '代理专属邀请链接' : 'ဖိတ်ခေါ်လင့်ခ်များ') + '</span><button class="btn btn-blue btn-sm" onclick="genLink()">+ ' + (S.lang === 'zh' ? '生成' : 'ဖန်တီး') + '</button></div>' +
+    S.links.map((l, i) => '<div class="list-item"><div style="flex:1"><b>' + l.code + '</b><div class="tiny muted">' + esc(l.url) + ' · ' + l.invited + ' ' + (S.lang === 'zh' ? '人注册' : 'ဦး') + '</div></div><button class="btn btn-ghost btn-sm" onclick="copyTxt(\'' + l.url + '\')">' + t('copy') + '</button><button class="btn btn-ghost btn-sm red" onclick="delLink(' + i + ')">' + (S.lang === 'zh' ? '删除' : 'ဖျက်') + '</button></div>').join('') + '</div>';
+  h += '<div class="tabs">' + [['team', S.lang === 'zh' ? '我的下级' : 'အောက်လက်များ'], ['bets', S.lang === 'zh' ? '团队投注' : 'အဖွဲ့လောင်းကြေး'], ['pl', S.lang === 'zh' ? '团队盈亏' : 'အဖွဲ့အမြတ်အရှုံး'], ['rate', S.lang === 'zh' ? '返水/分成' : 'ပြန်အမ်း/ခွဲဝေ'], ['rank', S.lang === 'zh' ? '排行榜' : 'အဆင့်စာရင်း']].map(x => '<button class="tab' + (tab === x[0] ? ' active' : '') + '" onclick="setTab(\'agent\',\'' + x[0] + '\')">' + x[1] + '</button>').join('') + '</div>';
+  if(tab === 'team'){
+    h += '<div class="card"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>' + (S.lang === 'zh' ? '会员' : 'အဖွဲ့ဝင်') + '</th><th>' + (S.lang === 'zh' ? '层级' : 'အဆင့်') + '</th><th>' + (S.lang === 'zh' ? '充值' : 'ဖြည့်') + '</th><th>' + (S.lang === 'zh' ? '有效投注' : 'ထိရောက်') + '</th><th>' + (S.lang === 'zh' ? '返水' : 'ပြန်အမ်း') + '</th></tr></thead><tbody>' +
+      TEAM.map(m => '<tr><td>' + m.name + '</td><td>' + m.level + '</td><td>' + fmt(m.dep) + '</td><td>' + fmt(m.bet) + '</td><td class="gold">' + fmt(m.rebate) + '</td></tr>').join('') + '</tbody></table></div></div>';
+  } else if(tab === 'bets'){
+    h += '<div class="card">' + BETS.map(b => '<div class="list-item"><div class="dot"></div><div style="flex:1"><b>' + b.game + '</b><div class="tiny muted">' + b.time + '</div></div><span>' + fmt(b.amt) + '</span></div>').join('') + '</div>';
+  } else if(tab === 'pl'){
+    h += '<div class="tag-note">' + t('teamsPlNote') + '</div><div class="card"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>' + (S.lang === 'zh' ? '下级会员' : 'အောက်လက်ဝင်') + '</th><th>' + (S.lang === 'zh' ? '下级盈亏' : 'အမြတ်အရှုံး') + '</th><th>' + (S.lang === 'zh' ? '上级账面' : 'အထက်လူကြီးစာရင်း') + '</th></tr></thead><tbody>' +
+      TEAM.map(m => '<tr><td>' + m.name + '</td><td class="' + (m.pl >= 0 ? 'green' : 'red') + '">' + (m.pl >= 0 ? '+' : '') + fmt(m.pl) + '</td><td class="' + (m.pl >= 0 ? 'green' : 'red') + '">' + (m.pl >= 0 ? '+' : '') + fmt(m.pl) + '</td></tr>').join('') + '</tbody></table></div></div>';
+  } else if(tab === 'rate'){
+    h += '<div class="card"><div class="list-item"><span class="dot"></span><div style="flex:1">' + (S.lang === 'zh' ? '团队返水' : 'အဖွဲ့ပြန်အမ်း') + ' <span class="tiny muted">0.5% – 0.8%</span></div><b class="gold">+' + fmt(teamRb) + '</b></div>' +
+      '<div class="list-item"><span class="dot"></span><div style="flex:1">' + (S.lang === 'zh' ? '邀请返水' : 'ဖိတ်ခေါ်ပြန်အမ်း') + ' <span class="tiny muted">每邀请 1 人</span></div><b class="gold">+50.00</b></div>' +
+      '<div class="list-item"><span class="dot"></span><div style="flex:1">' + (S.lang === 'zh' ? '团队盈亏利润分成' : 'အမြတ်ခွဲဝေ') + ' <span class="tiny muted">20%</span></div><b class="gold">+' + fmt(Math.max(0, -teamPl) * 0.2) + '</b></div>' +
+      '<div class="list-item"><span class="dot"></span><div style="flex:1">' + (S.lang === 'zh' ? '代理分红 / 日薪' : 'အပတ်စဉ်ခွဲ / နေ့စား') + '</div><b class="gold">+128.00</b></div></div>';
+  } else {
+    const lb = S.ui.lb || 'profit';
+    const names = {profit: S.lang === 'zh' ? '盈利榜' : 'အမြတ်', deposit: S.lang === 'zh' ? '充值榜' : 'ဖြည့်ငွေ', bet: S.lang === 'zh' ? '有效投注榜' : 'ထိရောက်ငွေ'};
+    h += '<div class="tabs">' + Object.keys(names).map(k => '<button class="tab' + (lb === k ? ' active' : '') + '" onclick="setTab(\'lb\',\'' + k + '\')">' + names[k] + '</button>').join('') + '</div>' +
+      '<div class="card">' + RANK[lb].map((r, i) => '<div class="list-item"><span class="badge b-gold">#' + (i + 1) + '</span><div style="flex:1"><b>' + r[0] + '</b></div><b class="gold">' + fmt(r[1]) + '</b></div>').join('') + '</div>';
+  }
+  return h;
+}
+
+/* ================= 优惠/公告/消息/客服/帮助 ================= */
+function viewPromo(){
+  const tab = S.ui.promo || 'activities';
+  let h = '';
+  if(tab === 'activities'){
+    const acts = [
+      {big:'အထူးကံထူးမယ့် ပရိုမိုးရှင်းကြီး', sub:'အားလုံးအတွက် အခွင့်အရေးကြီး', num:'18,893', desc:'w93 မှတ်ပုံတင်ပြီး ဘောနပ်စ် ရယူပါ', grad:'linear-gradient(120deg,#d926c9,#9333ea 45%,#ec4899)'},
+      {big:'邀请好友 赚取 15,000', sub:'最高可达 50,000 元', num:'15,000', desc:'邀请好友获得四重无限奖励', grad:'linear-gradient(120deg,#7dd3fc,#3b82f6 45%,#f59e0b)'},
+      {big:'ပထမဆုံးငွေဖြည့် +20%', sub:'首存加送 20% · KBZPay 秒到', num:'20%', desc:'首存 100 送 20，提款无压力', grad:'linear-gradient(120deg,#a855f7,#6d28d9 50%,#f43f5e)'},
+      {big:'周奖励 · 月奖励', sub:'VIP 升级奖励 最高 8,888', num:'8,888', desc:'等级越高奖励越高，每周一自动发放', grad:'linear-gradient(120deg,#f59e0b,#dc2626 50%,#7c3aed)'}
+    ];
+    h = '<div class="promo-h">' + t('discount') + '</div><div class="tabs">' + [['activities', S.lang === 'zh' ? '活动' : 'ပွဲတော်'], ['notices', S.lang === 'zh' ? '公告' : 'ကြေညာ'], ['messages', S.lang === 'zh' ? '站内消息' : 'စာ'], ['support', S.lang === 'zh' ? '客服/反馈' : 'ဝန်ဆောင်မှု'], ['help', S.lang === 'zh' ? '帮助' : 'အကူအညီ']].map(x => '<button class="tab' + (tab === x[0] ? ' active' : '') + '" onclick="setTab(\'promo\',\'' + x[0] + '\')">' + x[1] + '</button>').join('') + '</div>';
+    h += acts.map(a => '<div class="pact"><div class="pact-b" style="background:' + a.grad + '"><span class="pact-tag">HOT</span><div class="pact-big">' + a.big + '</div><div class="small" style="color:#fff;font-weight:700;position:relative;z-index:1">' + a.sub + '</div><div class="pact-num">' + a.num + '</div></div><div class="pact-f"><div class="small" style="flex:1;color:#cfe0ff">' + a.desc + '</div><button class="view-btn" onclick="toast(t(\'demoToast\'))">View</button></div></div>').join('');
+    return h;
+  }
+  h = '<div class="tabs">' + [['activities', S.lang === 'zh' ? '活动' : 'ပွဲတော်'], ['notices', S.lang === 'zh' ? '公告' : 'ကြေညာ'], ['messages', S.lang === 'zh' ? '站内消息' : 'စာ'], ['support', S.lang === 'zh' ? '客服/反馈' : 'ဝန်ဆောင်မှု'], ['help', S.lang === 'zh' ? '帮助' : 'အကူအညီ']].map(x => '<button class="tab' + (tab === x[0] ? ' active' : '') + '" onclick="setTab(\'promo\',\'' + x[0] + '\')">' + x[1] + '</button>').join('') + '</div>';
+  if(tab === 'notices'){
+    const notices = [['2026-12-18', 'KBZPay 通道维护完成，充值秒到账'], ['2026-12-17', 'VIP 周奖励已发放，请注意查收'], ['2026-12-16', '平台新增 9 款热门电子游戏']];
+    h += '<div class="card">' + notices.map(n => '<div class="list-item"><span class="badge b-gold">' + n[0] + '</span><div style="flex:1;font-weight:600">' + n[1] + '</div></div>').join('') + '</div>';
+  } else if(tab === 'messages'){
+    const msgs = [['恭喜您升级 VIP4，周奖励 ¥388 待领取', '10:12', true], ['您的提款申请 W20261218001 正在审核', '09:30', true], ['首存 +20% 已到账', '昨天', false]];
+    h += '<div class="card">' + msgs.map(m => '<div class="list-item"><span class="dot" style="background:' + (m[2] ? '#ffc93c' : '#3a4a68') + '"></span><div style="flex:1;font-weight:600">' + m[0] + '<div class="tiny muted">' + m[1] + '</div></div>' + (m[2] ? '<span class="badge b-gold">未读</span>' : '<span class="badge b-gray">已读</span>') + '</div>').join('') + '</div>';
+  } else if(tab === 'support'){
+    h += '<div class="card"><div class="card-t"><span>' + icon('headset', 16) + ' ' + (S.lang === 'zh' ? '在线客服' : 'အွန်လိုင်းဝန်ဆောင်မှု') + '</span><span class="badge b-green">Online</span></div><div class="hint" style="margin-bottom:10px">' + (S.lang === 'zh' ? '7×24 小时中文 / 缅语客服，Telegram / WhatsApp 随时响应' : '7×24 မြန်မာ/တရုတ် ဝန်ဆောင်မှု') + '</div><button class="btn btn-blue" onclick="toast(t(\'demoToast\'))">' + (S.lang === 'zh' ? '开始对话' : 'စတင်ပြောဆို') + '</button></div>';
+    h += '<div class="card"><div class="card-t"><span>' + (S.lang === 'zh' ? '意见反馈' : 'အကြံပြုချက်') + '</span></div><textarea class="input" placeholder="' + (S.lang === 'zh' ? '写点建议或问题…' : 'သင့်အကြံပြုချက်ရေးပါ…') + '"></textarea><button class="btn btn-gold btn-block" style="margin-top:10px" onclick="toast(t(\'saved\'))">' + t('submit') + '</button></div>';
+  } else {
+    const faqs = [['怎么绑定 KBZPay 充值？', '进入充值页，默认就是 KBZPay，扫二维码或转账到手机号后点「确认到账」即可。'], ['提现为什么审核中？', '需达到流水要求，审核一般 1–30 分钟。'], ['邀请好友怎么赚奖励？', '进入代理中心复制专属链接，好友注册即绑定为您下级。'], ['交易密码是什么？', '交易密码（PIN）独立于登录密码，在安全中心单独设置。']];
+    h += '<div class="card">' + faqs.map((f, i) => '<div class="list-item"><div class="dot"></div><div><b>' + (i + 1) + '. ' + f[0] + '</b><div class="small muted" style="margin-top:3px;line-height:1.7">' + f[1] + '</div></div></div>').join('') + '</div>';
+  }
+  return h;
+}
+
+/* ================= 奖励中心 ================= */
+function claim(k){ if(S.claimed[k]) return; S.claimed[k] = true; toast(t('claimed')); render(); }
+function viewRewards(){
+  const lv = 4, req = 100000, next = 150000, prog = Math.min(100, S.effectiveBet / next * 100);
+  let h = '<div class="card" style="border-color:rgba(255,201,60,.35)"><div class="row between"><div><div class="small muted">' + (S.lang === 'zh' ? '当前等级' : 'လက်ရှိအဆင့်') + '</div><div style="font-size:26px;font-weight:900" class="gold">VIP' + lv + '</div></div><span class="badge b-gold">' + (S.lang === 'zh' ? '升级进度' : 'တက်မှုအခြေအနေ') + ' ' + prog.toFixed(0) + '%</span></div><div class="progress" style="margin:10px 0 6px"><i style="width:' + prog.toFixed(1) + '%"></i></div><div class="hint">' + fmt(S.effectiveBet) + ' / ' + fmt(next) + '</div></div>';
+  const cards = [['weekly', S.lang === 'zh' ? '周奖励' : 'အပတ်စဉ်ဆု', 388], ['monthly', S.lang === 'zh' ? '月奖励' : 'လစဉ်ဆု', 1288], ['upgrade', S.lang === 'zh' ? '升级奖励' : 'အဆင့်မြှင့်ဆု', 288], ['rescue', S.lang === 'zh' ? '救援彩金' : 'ကယ်ဆယ်ရေးဆု', 88]];
+  h += '<div class="stats">' + cards.map(c => '<div class="stat"><div class="k">' + c[1] + '</div><div class="v gold">¥' + fmt(c[2]) + '</div><button class="btn ' + (S.claimed[c[0]] ? 'btn-ghost' : 'btn-gold') + ' btn-sm btn-block" style="margin-top:8px" ' + (S.claimed[c[0]] ? 'disabled' : 'onclick="claim(\'' + c[0] + '\')"') + '>' + t(S.claimed[c[0]] ? 'claimed' : 'claim') + '</button></div>').join('') + '</div>';
+  h += '<div class="card"><div class="card-t"><span>' + (S.lang === 'zh' ? '新手任务' : 'အခြေခံတာဝန်များ') + '</span><span class="badge b-cyan">' + (S.lang === 'zh' ? '积分 +50' : '+50 ပွိုင့်') + '</span></div><div class="small muted" style="line-height:1.9">• 完成首存 → 送 50 积分<br>• 绑定手机号 → 送 30 积分<br>• 关注 Telegram → 送 20 积分</div></div>';
+  h += '<div class="stats"><div class="stat"><div class="k">' + (S.lang === 'zh' ? '积分' : 'ပွိုင့်') + '</div><div class="v cyan">' + S.points + '</div></div><div class="stat"><div class="k">' + (S.lang === 'zh' ? '钻石' : 'စိန်') + '</div><div class="v gold">' + S.diamonds + '</div></div></div>';
+  h += '<div class="card"><div class="card-t"><span>' + (S.lang === 'zh' ? '钻石兑换 / 券包' : 'စိန်လဲလှယ် / ကူပွန်') + '</span></div>' +
+    [['刮刮乐抽奖券 ×1', '300 钻石'], ['水果机抽奖券 ×1', '500 钻石'], ['¥100 优惠券', '800 钻石']].map(x => '<div class="list-item"><span class="dot"></span><div style="flex:1">' + x[0] + ' <span class="tiny muted">' + x[1] + '</span></div><button class="btn btn-ghost btn-sm" onclick="toast(t(\'demoToast\'))">' + (S.lang === 'zh' ? '兑换' : 'လဲ') + '</button></div>').join('') + '</div>';
+  h += '<div class="card"><div class="card-t"><span>' + (S.lang === 'zh' ? '奖励发放记录' : 'ဆုလာဘ်ပေးမှတ်တမ်း') + '</span></div><div class="list-item"><span class="dot"></span><div style="flex:1">周奖励</div><span class="gold">+388.00</span></div><div class="list-item"><span class="dot"></span><div style="flex:1">邀请返水</div><span class="gold">+56.00</span></div></div>';
+  return h;
+}
+
+/* ================= 会员中心 ================= */
+function viewVip(){
+  let h = '<div class="card"><div class="row"><div style="width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#3fa9ff,#1768e6);display:grid;place-items:center;font-weight:900;font-size:22px">' + S.user.initial + '</div><div style="flex:1"><div style="font-weight:900;font-size:16px">' + S.user.name + ' <span class="badge b-gold">' + S.user.vip + '</span></div><div class="tiny muted">' + S.user.phone + '</div></div><button class="btn btn-ghost btn-sm" onclick="go(\'#/security\')">' + (S.lang === 'zh' ? '编辑' : 'ပြင်ဆင်') + '</button></div>' +
+    '<div class="stats" style="margin-top:12px;margin-bottom:0"><div class="stat"><div class="k">' + t('balance') + '</div><div class="v gold">' + fmt(S.balance) + '</div></div><div class="stat"><div class="k">' + (S.lang === 'zh' ? '有效投注' : 'ထိရောက်လောင်းကြေး') + '</div><div class="v">' + fmt(S.effectiveBet) + '</div></div></div></div>';
+  const menu = [['security','shield', S.lang === 'zh' ? '安全中心（密码 / 交易PIN / 绑定 / 自我排除）' : 'လုံခြုံရေး'], ['wallet','wallet', t('wallet')], ['records','doc', t('records')], ['agent','users', t('agent')], ['rewards','gift', t('rewards')], ['download','download', t('downloadPage')], ['admin','coin', t('admin') + '（' + (S.lang === 'zh' ? '上分/下分' : '') + '）']];
+  h += '<div class="card">' + menu.map(m => '<div class="list-item" style="cursor:pointer" onclick="go(\'#/' + m[0] + '\')">' + icon(m[1], 17) + '<div style="flex:1;font-weight:700">' + m[2] + '</div><span class="muted">›</span></div>').join('') + '</div>';
+  h += '<button class="btn btn-ghost btn-block" onclick="doLogout()">' + t('logout') + '</button>';
+  return h;
+}
+
+/* ================= 安全中心 ================= */
+function secAct(what){
+  if(what === 'pwd'){ toast(S.lang === 'zh' ? '登录密码已修改（演示）' : 'စကားဝှက် ပြောင်းပြီး'); }
+  else if(what === 'pin'){ S.pinSet = true; toast(S.lang === 'zh' ? '交易密码已设置（演示）' : 'PIN သတ်မှတ်ပြီး'); render(); }
+  else if(what === 'bind'){ toast(t('saved')); }
+  else if(what === 'real'){ S.realnameEditable = true; toast(S.lang === 'zh' ? '已提交实名修改申请' : 'တင်ပြီး'); }
+  else if(what === 'pause'){ S.paused = true; toast(S.lang === 'zh' ? '已开启冷静期，账户暂停' : 'အကောင့် ယာယီရပ်ထား'); render(); }
+  else if(what === 'resume'){ S.paused = false; toast(S.lang === 'zh' ? '冷静期已解除' : 'ပြန်လည်ဖွင့်'); render(); }
+}
+function viewSecurity(){
+  let h = '';
+  if(S.paused) h += '<div class="tag-note">' + (S.lang === 'zh' ? '账户处于自我排除冷静期，投注与充值已暂停。' : 'အကောင့် ယာယီရပ်ထားပြီး') + ' <button class="btn btn-gold btn-sm" onclick="secAct(\'resume\')">' + (S.lang === 'zh' ? '解除冷静期' : 'ပြန်ဖွင့်') + '</button></div>';
+  h += '<div class="card"><div class="card-t"><span>' + icon('camera', 16) + ' ' + (S.lang === 'zh' ? '上传头像' : 'ပရိုဖိုင်ဓာတ်ပုံ') + '</span></div><div class="row"><div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#3fa9ff,#1768e6);display:grid;place-items:center;font-weight:900;font-size:20px">' + S.user.initial + '</div><button class="btn btn-ghost btn-sm" onclick="toast(t(\'demoToast\'))">' + (S.lang === 'zh' ? '上传图片' : 'ဓာတ်ပုံတင်') + '</button></div></div>';
+  h += '<div class="card"><div class="card-t"><span>' + icon('lock', 16) + ' ' + (S.lang === 'zh' ? '修改登录密码' : 'လော့ဂ်အင် စကားဝှက်') + '</span></div><div class="field"><input class="input" type="password" placeholder="' + (S.lang === 'zh' ? '旧密码' : 'အဟောင်း') + '"></div><div class="field"><input class="input" type="password" placeholder="' + (S.lang === 'zh' ? '新密码' : 'အသစ်') + '"></div><button class="btn btn-blue btn-sm" onclick="secAct(\'pwd\')">' + t('save') + '</button></div>';
+  h += '<div class="card"><div class="card-t"><span>' + icon('shield', 16) + ' ' + (S.lang === 'zh' ? '交易密码（PIN，独立于登录密码）' : 'ငွေရေးကြေးရေး PIN') + '</span><span class="badge ' + (S.pinSet ? 'b-green' : 'b-gold') + '">' + (S.pinSet ? (S.lang === 'zh' ? '已设置' : 'သတ်မှတ်ပြီး') : (S.lang === 'zh' ? '未设置' : 'မသတ်မှတ်ရသေး')) + '</span></div><div class="field"><input class="input" type="password" maxlength="6" placeholder="6 ' + (S.lang === 'zh' ? '位数字 PIN' : 'ဂဏန်း PIN') + '"></div><button class="btn btn-blue btn-sm" onclick="secAct(\'pin\')">' + (S.lang === 'zh' ? '设置/修改 PIN' : 'PIN သတ်မှတ်') + '</button></div>';
+  h += '<div class="card"><div class="card-t"><span>' + (S.lang === 'zh' ? '绑定手机 / 邮箱' : 'ဖုန်း / အီးမေးလ် ချိတ်') + '</span></div><div class="list-item"><div style="flex:1"><b>' + (S.lang === 'zh' ? '手机号' : 'ဖုန်း') + '</b><div class="tiny muted">' + S.user.phone + '</div></div><button class="btn btn-ghost btn-sm" onclick="secAct(\'bind\')">' + (S.lang === 'zh' ? '修改' : 'ပြင်') + '</button></div><div class="list-item"><div style="flex:1"><b>' + (S.lang === 'zh' ? '邮箱' : 'အီးမေးလ်') + '</b><div class="tiny muted">' + S.user.email + '</div></div><button class="btn btn-ghost btn-sm" onclick="secAct(\'bind\')">' + (S.lang === 'zh' ? '修改' : 'ပြင်') + '</button></div></div>';
+  h += '<div class="card"><div class="card-t"><span>' + (S.lang === 'zh' ? '实名信息' : 'အမည်ရင်းအချက်အလက်') + '</span></div><div class="small" style="margin-bottom:8px">' + S.user.realname + '</div><button class="btn btn-ghost btn-sm" onclick="secAct(\'real\')">' + (S.lang === 'zh' ? '申请修改实名' : 'အမည်ပြောင်းရန်') + '</button></div>';
+  h += '<div class="card"><div class="card-t"><span>' + (S.lang === 'zh' ? '自我排除（冷静期）' : 'မိမိကိုယ်ကို ဖယ်ထုတ်ခြင်း') + '</span></div><div class="hint" style="margin-bottom:8px">' + (S.lang === 'zh' ? '开启后将暂停账户投注、充值，冷静期结束自动恢复。' : 'ဖွင့်ပြီးပါက အကောင့်ကို ယာယီရပ်ထားမည်။') + '</div><div class="row wrap"><button class="btn btn-ghost btn-sm" onclick="secAct(\'pause\')">' + (S.lang === 'zh' ? '24 小时' : '24 နာရီ') + '</button><button class="btn btn-ghost btn-sm" onclick="secAct(\'pause\')">' + (S.lang === 'zh' ? '7 天' : '7 ရက်') + '</button><button class="btn btn-ghost btn-sm" onclick="secAct(\'pause\')">' + (S.lang === 'zh' ? '30 天' : '30 ရက်') + '</button></div></div>';
+  return h;
+}
+
+/* ================= 管理后台：上分 / 下分 ================= */
+function admOp(i, dir){
+  const m = S.admMembers[i];
+  const amt = parseFloat(($('adm-amt-' + i) || {}).value || '0');
+  if(!m || !(amt > 0)){ toast(t('adminBad')); return; }
+  if(dir < 0 && amt > m.vcoin){ toast(t('adminBad')); return; }
+  m.vcoin = Math.round((m.vcoin + dir * amt) * 100) / 100;
+  if(m.me) S.vcoin = m.vcoin;
+  S.admLogs.unshift({time:'2026-12-18 12:20', user:m.name, op: dir > 0 ? 'in' : 'out', amt:amt, after:m.vcoin, opr:t('adminOpr')});
+  toast(t(dir > 0 ? 'adminOkIn' : 'adminOkOut')); render();
+}
+function viewAdmin(){
+  const list = S.admMembers, totV = list.reduce((a, b) => a + b.vcoin, 0);
+  const tin = S.admLogs.filter(l => l.op === 'in').reduce((a, b) => a + b.amt, 0), tout = S.admLogs.filter(l => l.op === 'out').reduce((a, b) => a + b.amt, 0);
+  let h = '<div class="card-t" style="margin:6px 2px 10px"><span>' + t('adminTitle') + '</span><span class="badge b-gold">ADMIN</span></div>';
+  h += '<div class="stats"><div class="stat"><div class="k">' + (S.lang === 'zh' ? '会员总数' : 'အဖွဲ့ဝင်') + '</div><div class="v">' + list.length + '</div></div><div class="stat"><div class="k">' + (S.lang === 'zh' ? '虚拟币总量' : 'စုစုပေါင်း') + '</div><div class="v gold">' + totV.toFixed(2) + '</div></div><div class="stat"><div class="k">' + (S.lang === 'zh' ? '今日上分' : 'ယနေ့အပေါ်') + '</div><div class="v green">+' + fmt(tin) + '</div></div><div class="stat"><div class="k">' + (S.lang === 'zh' ? '今日下分' : 'ယနေ့အောက်') + '</div><div class="v red">-' + fmt(tout) + '</div></div></div>';
+  h += '<div class="card"><div class="hint" style="margin-bottom:8px">' + t('adminNote') + '</div><div class="tbl-wrap"><table class="tbl"><thead><tr><th>' + (S.lang === 'zh' ? '会员' : 'အဖွဲ့ဝင်') + '</th><th>' + (S.lang === 'zh' ? '主钱包' : 'ပင်မ') + '</th><th>USDT</th><th>' + t('thAmount') + '</th></tr></thead><tbody>' +
+    list.map((m, i) => '<tr><td><b>' + esc(m.name) + '</b>' + (m.me ? ' <span class="badge b-green">YOU</span>' : '') + (m.st === 'frozen' ? ' <span class="badge b-red">冻结</span>' : '') + '<div class="tiny muted">' + esc(m.phone) + '</div></td><td>' + fmt(m.balance) + '</td><td class="gold" id="adm-v-' + i + '">' + m.vcoin.toFixed(2) + '</td>' +
+      '<td><div class="row" style="gap:4px;flex-wrap:wrap"><input class="input" id="adm-amt-' + i + '" type="number" value="100" style="width:78px;padding:6px 8px;font-size:12px;text-align:right"><button class="btn btn-gold btn-sm" onclick="admOp(' + i + ',1)">' + t('adminIn') + '</button><button class="btn btn-ghost btn-sm" onclick="admOp(' + i + ',-1)">' + t('adminOut') + '</button></div></td></tr>').join('') + '</tbody></table></div></div>';
+  h += '<div class="card"><div class="card-t"><span>' + t('adminLog') + '</span></div><div class="tbl-wrap"><table class="tbl"><thead><tr><th>' + t('thTime') + '</th><th>' + (S.lang === 'zh' ? '会员' : 'အဖွဲ့ဝင်') + '</th><th>' + (S.lang === 'zh' ? '类型' : 'အမျိုးအစား') + '</th><th>' + t('thAmount') + '</th><th>' + (S.lang === 'zh' ? '变动后' : 'ပြီးနောက်') + '</th><th>' + (S.lang === 'zh' ? '操作人' : 'လုပ်သူ') + '</th></tr></thead><tbody>' +
+    (S.admLogs.length ? S.admLogs.map(l => '<tr><td>' + l.time + '</td><td>' + esc(l.user) + '</td><td>' + (l.op === 'in' ? '<span class="badge b-green">' + t('adminIn') + '</span>' : '<span class="badge b-red">' + t('adminOut') + '</span>') + '</td><td class="' + (l.op === 'in' ? 'green' : 'red') + '">' + (l.op === 'in' ? '+' : '-') + fmt(l.amt) + '</td><td>' + l.after.toFixed(2) + '</td><td>' + esc(l.opr) + '</td></tr>').join('') : '<tr><td colspan="6" class="muted">—</td></tr>') + '</tbody></table></div></div>';
+  return h;
+}
+
+/* ================= 下载页 ================= */
+function viewDownload(){
+  return '<div class="card"><div class="card-t"><span>' + (S.lang === 'zh' ? '下载客户端' : 'App ဒေါင်းလုဒ်') + '</span></div>' +
+    '<div class="hint" style="margin-bottom:10px">' + (S.lang === 'zh' ? '安卓与苹果都能装，下载后安装即玩。' : 'Android နှင့် iOS နှစ်မျိုးလုံး ရသည်။') + '</div>' +
+    '<button class="btn btn-green btn-block" style="margin-bottom:8px" onclick="toast(t(\'demoToast\'))">Android APK · ' + (S.lang === 'zh' ? '立即下载' : 'ဒေါင်းလုဒ်') + '</button>' +
+    '<button class="btn btn-blue btn-block" style="margin-bottom:8px" onclick="toast(t(\'demoToast\'))">iPhone / iPad · TestFlight</button>' +
+    '<button class="btn btn-ghost btn-block" onclick="toast(t(\'demoToast\'))">' + (S.lang === 'zh' ? 'iOS 添加网页到主屏幕（WebClip）' : 'iOS WebClip') + '</button></div>' +
+    '<div class="card"><div class="small muted" style="line-height:1.9">• ' + (S.lang === 'zh' ? '安卓 8.0 及以上 / iOS 13 及以上' : 'Android 8.0+ / iOS 13+') + '<br>• ' + (S.lang === 'zh' ? '支持中文 / 缅甸语一键切换' : 'မြန်မာ/တရုတ် ဘာသာပြောင်းရန်') + '<br>• ' + (S.lang === 'zh' ? '安装包约 38MB，演示环境不提供真实下载' : 'Demo only') + '</div></div>';
+}
+
+/* ================= 渲染 ================= */
+const VIEWS = {home:viewHome, games:viewGames, wallet:viewWallet, deposit:viewDeposit, withdraw:viewWithdraw, records:viewRecords, agent:viewAgent, promo:viewPromo, rewards:viewRewards, vip:viewVip, security:viewSecurity, admin:viewAdmin, download:viewDownload};
+function render(){
+  const {name} = parseHash();
+  const app = $('app');
+  document.documentElement.lang = S.lang === 'zh' ? 'zh-CN' : 'my';
+  if(AUTH.includes(name)){ app.innerHTML = viewAuth(name); return; }
+  if(!S.logged){ app.innerHTML = viewAuth('login'); return; }
+  const route = VIEWS[name] ? name : 'home';
+  const inner = VIEWS[route] ? VIEWS[route]() : '';
+  let h = '<div class="app">' + header() + '<div class="scroll">' + inner + '</div>' + fabs() + '<nav class="tabbar">' + tabbar(route) + '</nav>' + drawer(route) + '</div>';
+  if(S.ui.game){
+    const g = GAMES.find(x => x.id === S.ui.game), sp = S.ui.spin;
+    h += '<div class="modal-mask" onclick="if(event.target===this)closeGame()"><div class="modal"><div style="font-weight:900;font-size:16px">' + esc(L(g)) + '</div><div class="tiny muted">' + g.prov + ' · ' + t('demoToast') + '</div>' +
+      '<div class="reels">' + [0, 1, 2].map(i => '<div class="reel">' + (sp ? sp.res[i] : '?') + '</div>').join('') + '</div>' +
+      '<div class="small" style="margin-bottom:10px">' + (sp ? (sp.win > 0 ? '<span class="green">WIN +' + sp.win + '</span>' : (S.lang === 'zh' ? '未中奖' : 'မထီ')) : (S.lang === 'zh' ? '每注 10 元' : '10 ကျပ်')) + ' · ' + t('balance') + ' ' + fmt(S.balance) + '</div>' +
+      '<div class="row" style="gap:8px"><button class="btn btn-gold" style="flex:1" onclick="spin()">' + (S.lang === 'zh' ? '旋转 -10' : 'လှည့် -10') + '</button><button class="btn btn-ghost" style="flex:1" onclick="closeGame()">' + t('cancel') + '</button></div></div></div>';
+  }
+  app.innerHTML = h;
+}
+window.addEventListener('hashchange', () => { S.ui.game = null; S.drawer = false; render(); });
+if(!location.hash) location.hash = '#/home';
+render();
+</script>
+</body>
+</html>
