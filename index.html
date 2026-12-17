@@ -381,6 +381,58 @@ body{background:radial-gradient(900px 480px at 80% -10%,rgba(37,99,235,.38),tran
 @media(max-width:760px){.adm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .adm-op{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .adm-op input{width:84px;padding:6px 8px;font-size:13px;text-align:right}
+/* ===== 对照 Q79 截图的移动端头部 / 底部 / 优惠页 ===== */
+.q-mhead{display:none}
+@media(max-width:980px){
+  .topbar{display:none!important}
+  .q-mhead{display:block;flex:0 0 auto;background:#081a3a;border-bottom:1px solid rgba(90,160,255,.18)}
+  .sidebar.open{display:flex!important;position:fixed;left:0;top:0;bottom:0;width:260px;z-index:300;overflow-y:auto;box-shadow:12px 0 40px rgba(0,0,0,.6)}
+  .sidebar{display:none}
+  .q-top-app{display:flex;align-items:center;gap:10px;padding:8px 12px 4px}
+  .q-appicon{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,#ff3d8b,#ffb400);display:grid;place-items:center;font-weight:900;font-size:13px;color:#fff;border:1px solid rgba(255,255,255,.35);flex:0 0 44px}
+  .q-appmeta{flex:1;min-width:0}
+  .q-appname{font-weight:900;font-size:15px;color:#fff;line-height:1.25}
+  .q-stars{color:#ffc93c;font-size:13px;letter-spacing:2px;line-height:1.1}
+  .q-dlapp{background:linear-gradient(180deg,#3aa5ff,#1668e3);color:#fff;font-weight:800;font-size:14px;border:1px solid rgba(160,220,255,.45);border-radius:12px;padding:9px 18px;white-space:nowrap}
+  .q-appx{width:30px;height:30px;border-radius:50%;border:none;background:rgba(255,255,255,.12);color:#cfe0ff;font-size:13px;display:grid;place-items:center}
+  .q-hd{display:flex;align-items:center;gap:8px;padding:6px 12px 12px}
+  .q-burger{width:36px;height:36px;display:grid;place-items:center;background:none;border:none;color:#fff;flex:0 0 36px}
+  .q-logo{display:flex;align-items:baseline;gap:2px;cursor:pointer;flex:0 0 auto}
+  .q-logo-main{font-style:italic;font-weight:900;font-size:24px;color:#ff9d2e;-webkit-text-stroke:1px #fff;text-shadow:0 2px 0 #b45309;line-height:1}
+  .q-logo-dom{font-style:italic;font-weight:900;font-size:14px;color:#5cc8ff;-webkit-text-stroke:.5px #fff}
+  .q-a80{background:linear-gradient(180deg,#fff,#dbeafe);color:#1d4fe0;font-weight:900;font-size:15px;font-style:italic;border-radius:7px;padding:3px 7px;border:1px solid #93c5fd;flex:0 0 auto}
+  .q-hd-sp{flex:1}
+  .q-login{background:linear-gradient(180deg,#3aa5ff,#1668e3);color:#fff;font-weight:800;font-size:14px;border:1px solid rgba(160,220,255,.5);border-radius:12px;padding:9px 16px;white-space:nowrap}
+  .q-reg{position:relative;background:linear-gradient(180deg,#2ee06a,#12a94a);color:#fff;font-weight:800;font-size:14px;border:1px solid rgba(160,255,200,.5);border-radius:12px;padding:9px 16px;white-space:nowrap;margin-right:18px}
+  .q-reg-badge{position:absolute;top:-11px;right:-20px;background:linear-gradient(180deg,#ffe45c,#ffa800);color:#7a2a00;font-size:10px;font-weight:900;border-radius:8px;padding:1px 5px;white-space:nowrap}
+  .q-actions{margin-bottom:2px}
+  .q-actions .qa-btn{position:relative;height:56px;border-radius:14px;font-size:18px;font-weight:900;background:linear-gradient(180deg,#3fa9ff 0%,#1768e6 55%,#0d4fc4 100%)!important;border:1px solid rgba(170,225,255,.55)!important;box-shadow:0 6px 16px rgba(23,104,230,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+  .q-actions .qa-btn svg{width:24px;height:24px;flex:0 0 24px}
+  .q-actions .qa-btn.alt{background:linear-gradient(180deg,#2fb7ff 0%,#1276dd 55%,#0b52bb 100%)!important}
+  .qa-badge{position:absolute;top:-13px;right:12px;background:linear-gradient(180deg,#ffe45c,#ffa800);color:#7a2a00;font-size:11px;font-weight:900;border-radius:9px;padding:2px 7px;border:1px solid #fff3b0;box-shadow:0 3px 8px rgba(0,0,0,.3)}
+  .q-promo-h{font-size:20px;font-weight:900;color:#4fd1ff;margin:2px 0 6px}
+  .q-mhead .q-promo-h{padding:10px 12px 0}
+  .bigwin{background:linear-gradient(90deg,#3d0707,#c81e1e 50%,#3d0707)!important;border-color:rgba(255,130,130,.45)!important}
+  .bigwin .bw-n{color:#ffe45c!important}
+  .tabbar{background:linear-gradient(180deg,#0d316f 0%,#081f4d 42%,#051633 100%)!important;border-top:1px solid rgba(110,190,255,.5)!important;border-radius:18px 18px 0 0;box-shadow:0 -4px 22px rgba(50,150,255,.35),inset 0 1px 0 rgba(160,220,255,.35)!important}
+  .tb-item{color:#dbeafe!important;font-size:11px;font-weight:700;gap:3px}
+  .tb-item.active{color:#3fd8ff!important;text-shadow:0 0 10px rgba(63,216,255,.6)}
+  .tb-item.active:before{background:#3fd8ff;box-shadow:0 0 8px #3fd8ff}
+  .tb-item.tb-center .tb-ic{width:50px;height:50px;margin-top:-20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#5cf0a0,#16a34a 70%,#0c7a38);border:3px solid #0b2a66;box-shadow:0 0 0 2px rgba(90,240,160,.35),0 8px 20px rgba(22,163,74,.55)}
+  .tb-item.tb-center span{color:#fff;font-weight:800}
+  .float-cta button{width:44px;height:44px;border-radius:50%;background:rgba(8,24,58,.94)!important;color:#fff!important;border:2px solid rgba(110,180,255,.35)!important}
+  .float-cta button:first-child{background:radial-gradient(circle at 35% 30%,#4fb4ff,#1668e3)!important;border-color:rgba(180,230,255,.6)!important}
+  .float-cta button.evt{background:radial-gradient(circle,#ffb400,#c2410c 80%)!important;border-color:#ffe08a!important;font-size:9px;font-weight:900;color:#fff!important;letter-spacing:.3px}
+}
+.q-act-list{display:grid;gap:12px}
+.q-act{border-radius:14px;overflow:hidden;background:#0a2148;border:1px solid rgba(90,160,255,.28);box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.q-act-banner{position:relative;padding:18px 16px 16px;min-height:126px;display:flex;flex-direction:column;justify-content:center;gap:4px;overflow:hidden}
+.q-act-banner:after{content:"";position:absolute;right:-30px;bottom:-30px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.14)}
+.q-act-big{font-size:19px;font-weight:900;line-height:1.35;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.35);position:relative;z-index:1}
+.q-act-num{font-size:30px;font-weight:900;color:#ffe45c;text-shadow:0 3px 0 #a3470a;line-height:1.15;position:relative;z-index:1}
+.q-act-tag{position:absolute;top:8px;right:8px;background:rgba(220,38,38,.9);color:#fff;font-size:10px;font-weight:800;border-radius:7px;padding:2px 7px;z-index:1}
+.q-act-foot{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#0a1f45}
+.q-view{background:linear-gradient(180deg,#3aa5ff,#1668e3);color:#fff;font-weight:800;font-size:13px;border:1px solid rgba(160,220,255,.5);border-radius:10px;padding:8px 20px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -449,6 +501,7 @@ const STR = {
   nav_promo:'营销中心|ပရိုမိုးရှင်းစင်တာ',
   nav_vip:'会员等级|VIP အဆင့်',
   tab_discount:'优惠|ပရိုမိုးရှင်း',
+  tab_reward:'奖励|ဆုလာဘ်',
   invite_friends:'邀请好友|သူငယ်ချင်း ဖိတ်ပါ',
   bigwin_sub:'实时爆奖|လက်ရှိဆုကြီး',
   nav_rewards:'任务与奖励|တာဝန်နှင့် ဆုလာဘ်',
@@ -872,14 +925,14 @@ function L(o){ return o ? (S.lang === 'zh' ? o.zh : o.my) : ''; }
 /* ---------- 演示数据 ---------- */
 const IMG_BASE = 'assets/';
 const GAMES = [
-  {id:101, zh:'麻将胡了1', my:'Mahjong Ways 1', cat:'slot', prov:'PG Soft', hot:true, img:IMG_BASE+'g1.jpg', c1:'#b45309', c2:'#dc2626', code:'MJ1'},
-  {id:102, zh:'寻宝水牛', my:'Fortune Ox', cat:'slot', prov:'PG Soft', hot:true, img:IMG_BASE+'g2.jpg', c1:'#5b21b6', c2:'#7c3aed', code:'OX'},
-  {id:103, zh:'奥林匹斯之门：诸神', my:'Gates of Olympus: Gods', cat:'slot', prov:'Pragmatic Play', hot:true, img:IMG_BASE+'g3.jpg', c1:'#1e3a8a', c2:'#6d28d9', code:'OG'},
-  {id:104, zh:'幸运金币', my:'Lucky Coin', cat:'slot', prov:'PG Soft', hot:true, img:IMG_BASE+'g4.jpg', c1:'#b91c1c', c2:'#f59e0b', code:'LC'},
-  {id:105, zh:'3 皇家野牛', my:'3 Royal Ox', cat:'slot', prov:'PG Soft', hot:true, img:IMG_BASE+'g5.jpg', c1:'#78350f', c2:'#f59e0b', code:'RO'},
-  {id:106, zh:'黄金帝国', my:'Golden Empire', cat:'slot', prov:'PG Soft', hot:true, img:IMG_BASE+'g6.jpg', c1:'#92400e', c2:'#fbbf24', code:'GE'},
-  {id:107, zh:'1000 奥林匹斯对决', my:'Gates of Olympus 1000', cat:'slot', prov:'Pragmatic Play', hot:true, img:IMG_BASE+'g7.jpg', c1:'#312e81', c2:'#f59e0b', code:'O1K'},
-  {id:108, zh:'财神到 老虎机', my:'Caishen Wins', cat:'slot', prov:'PG Soft', hot:true, img:IMG_BASE+'g8.jpg', c1:'#b91c1c', c2:'#facc15', code:'CW'},
+  {id:101, zh:'迦罗宝石2', my:'Garo Gems 2', cat:'slot', prov:'PG Soft', hot:true, img:IMG_BASE+'g1.jpg', c1:'#b45309', c2:'#dc2626', code:'MJ1'},
+  {id:102, zh:'非洲水牛', my:'African Buffalo', cat:'slot', prov:'PG Soft', hot:true, img:IMG_BASE+'g2.jpg', c1:'#5b21b6', c2:'#7c3aed', code:'OX'},
+  {id:103, zh:'奥林匹斯之门超神力', my:'Gates of Olympus Super Power', cat:'slot', prov:'Pragmatic Play', hot:true, img:IMG_BASE+'g3.jpg', c1:'#1e3a8a', c2:'#6d28d9', code:'OG'},
+  {id:104, zh:'幸运金币', my:'Hit the Cash', cat:'slot', prov:'PG Soft', hot:true, img:IMG_BASE+'g4.jpg', c1:'#b91c1c', c2:'#f59e0b', code:'LC'},
+  {id:105, zh:'3 奔锋野牛', my:'3 Royal Ox', cat:'slot', prov:'PG Soft', hot:true, img:IMG_BASE+'g5.jpg', c1:'#78350f', c2:'#f59e0b', code:'RO'},
+  {id:106, zh:'黄金帝国', my:'Golden Empire', cat:'slot', prov:'JILI', hot:true, img:IMG_BASE+'g6.jpg', c1:'#92400e', c2:'#fbbf24', code:'GE'},
+  {id:107, zh:'1000奥林匹斯对决', my:'Gates of Olympus 1000', cat:'slot', prov:'Pragmatic Play', hot:true, img:IMG_BASE+'g7.jpg', c1:'#312e81', c2:'#f59e0b', code:'O1K'},
+  {id:108, zh:'聚宝盆豪华版', my:'Treasure Bowl Deluxe', cat:'slot', prov:'JL', hot:true, img:IMG_BASE+'g8.jpg', c1:'#b91c1c', c2:'#facc15', code:'CW'},
   {id:109, zh:'秦始皇', my:'Qin Shi Huang', cat:'slot', prov:'PG Soft', hot:true, img:IMG_BASE+'g9.jpg', c1:'#1c1917', c2:'#ca8a04', code:'QSH'},
   {id:1, zh:'麻将胡了', my:'Mahjong Wins', cat:'slot', prov:'PG Soft', hot:false, c1:'#7c3aed', c2:'#ec4899', code:'MJ'},
   {id:2, zh:'超级神鹰', my:'Super Eagle', cat:'slot', prov:'PG Soft', hot:false, c1:'#059669', c2:'#14b8a6', code:'SE'},
@@ -1159,6 +1212,22 @@ function shell(route, inner){
       nav +
     '</aside>' +
     '<div class="main">' +
+      '<div class="q-mhead">' +
+        '<div class="q-top-app">' +
+          '<div class="q-appicon">GL</div>' +
+          '<div class="q-appmeta"><div class="q-appname">Golden Lotus</div><div class="q-stars">★★★★★</div></div>' +
+          '<button class="q-dlapp" onclick="go(\'#/download\')">' + t('nav_download') + '</button>' +
+          '<button class="q-appx" onclick="toast(t(\'demo_toast\'))">✕</button>' +
+        '</div>' +
+        '<div class="q-hd">' +
+          '<button class="q-burger" onclick="toggleDrawer()"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="16" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>' +
+          '<div class="q-logo" onclick="go(\'#/home\')"><span class="q-logo-main">GL</span><span class="q-logo-dom">.com</span></div>' +
+          '<div class="q-a80">A80</div>' +
+          '<div class="q-hd-sp"></div>' +
+          '<button class="q-login" onclick="go(\'#/login\')">' + t('login_btn') + '</button>' +
+          '<button class="q-reg" onclick="go(\'#/register\')">' + t('register_btn') + '<span class="q-reg-badge">+15888K</span></button>' +
+        '</div>' +
+      '</div>' +
       '<header class="topbar">' +
         '<div class="m-brand"><div class="logo-mini">GL</div></div>' +
         '<div class="page-title">' + t(titleKey) + '</div>' +
@@ -1173,9 +1242,11 @@ function shell(route, inner){
       '</header>' +
       '<main class="content">' + inner + '</main>' +
     '</div>' +
+    '<!-- float cta -->' +
     '<div class="float-cta">' +
-      '<button onclick="toast(\'' + t('demo_toast') + '\')" title="客服"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></button>' +
+      '<button onclick="go(\'#/promo\')" title="客服"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.2 1.1 4.1 3 5.6-.2.9-.8 2.2-1.6 3 1.6-.1 3.2-.7 4.3-1.5.9.3 1.9.4 2.9.4 5.8 0 10.4-3.6 10.4-8S17.8 3 12 3z"/><circle cx="8.5" cy="11" r="1.2" fill="#1668e3"/><circle cx="12" cy="11" r="1.2" fill="#1668e3"/><circle cx="15.5" cy="11" r="1.2" fill="#1668e3"/></svg></button>' +
       '<button onclick="toast(\'' + t('demo_toast') + '\')" title="Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>' +
+      '<button class="evt" onclick="go(\'#/promo\')" title="EVENT">EVENT</button>' +
       '<button onclick="toast(\'' + t('demo_toast') + '\')" title="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg></button>' +
       '<button onclick="toast(\'' + t('demo_toast') + '\')" title="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></button>' +
     '</div>' +
@@ -1187,9 +1258,9 @@ function tabbarHtml(route){
   const tdp = route === 'promo' && !tdm;
   const tabs = [
     ['home','home','nav_home','',''],
-    ['promo','mega','tab_discount',tdp ? ' active' : '','setTab(\'promo\',\'activities\')'],
+    ['promo','gift','tab_discount',tdp ? ' active' : '','setTab(\'promo\',\'activities\')'],
     ['agent','users','invite_friends',' tb-center',''],
-    ['promo','bell','tab_messages',tdm ? ' active' : '','setTab(\'promo\',\'messages\')'],
+    ['rewards','trophy','tab_reward',''],
     ['vip','crown','nav_vip',(route === 'vip' ? ' active' : ''),'']
   ];
   return tabs.map(function(tb){
@@ -1316,6 +1387,7 @@ function gameCard(g){
 
 /* ===================== 首页 ===================== */
 function goCat(c){ S.ui.cat = c; S.ui.prov = 'all'; if((location.hash || '').indexOf('#/games') === 0){ render(); } else { go('#/games'); } }
+function toggleDrawer(){ const sb = document.querySelector('.sidebar'); if(sb) sb.classList.toggle('open'); }
 function viewHome(){
   const hot = GAMES.filter(g => g.img);
   const entries = [
@@ -1332,7 +1404,7 @@ function viewHome(){
   ];
   let html = '';
   html += '<div class="q-actions">' +
-    '<button class="qa-btn" onclick="go(\'#/deposit\')">' + icon('plus') + '<span>' + t('top_deposit') + '</span></button>' +
+    '<button class="qa-btn" onclick="go(\'#/deposit\')"><span class="qa-badge">+20%</span>' + icon('plus') + '<span>' + t('top_deposit') + '</span></button>' +
     '<button class="qa-btn alt" onclick="go(\'#/withdraw\')">' + icon('down') + '<span>' + t('top_withdraw') + '</span></button>' +
   '</div>';
   html += '<div class="q-cats">' + qcats.map(function(c){
@@ -1875,14 +1947,17 @@ function viewPromo(){
   const tab = S.ui.promo || 'activities';
   let html = tabBar('promo', tab, [['activities','tab_activities'], ['notices','tab_notices'], ['messages','tab_messages'], ['support','tab_support'], ['help','tab_help']]);
   if(tab === 'activities'){
-    html += '<div class="grid g3">' +
-      ACTIVITIES.map(function(a){
-        return '<div class="act-card"><div class="act-cover" style="background:' + a.grad + '"><span class="ring" style="width:120px;height:120px;right:-30px;top:-40px"></span><h4>' + esc(L(ACT_TITLES[a.id] || {zh:'活动', my:'လှုပ်ရှားမှု'})) + '</h4></div>' +
-          '<div class="act-body"><div class="small muted" style="line-height:1.6;flex:1">' + esc(L(ACT_DESCS[a.id] || {zh:'', my:''})) + '</div>' +
-          '<div class="row between"><span class="badge b-green">' + t('ongoing') + '</span><span class="small muted">' + a.period + '</span></div>' +
-          '<button class="btn btn-gold btn-sm btn-block" onclick="toast(t(\'demo_toast\'))">' + t('join_now') + '</button></div></div>';
-      }).join('') +
-    '</div>';
+    const acts = [
+      {big:'အထူးကံထူးမယ့် ပရိုမိုးရှင်းကြီး', sub:'အားလုံးအတွက် အခွင့်အရေးကြီး', num:'18,893', desc:'w93 မှတ်ပုံတင်ပြီး ဘောနပ်စ် ရယူပါ', grad:'linear-gradient(120deg,#d926c9,#9333ea 45%,#ec4899)'},
+      {big:'邀请好友 赚取 15,000', sub:'最高可达 50,000 元', num:'15,000', desc:'邀请好友获得四重无限奖励', grad:'linear-gradient(120deg,#7dd3fc,#3b82f6 45%,#f59e0b)'},
+      {big:'ပထမဆုံးငွေဖြည့် +20%', sub:'首存加送 20%', num:'20%', desc:'首存 100 送 20，上不封顶，提款无压力', grad:'linear-gradient(120deg,#a855f7,#6d28d9 50%,#f43f5e)'},
+      {big:'周奖励 · 月奖励', sub:'VIP 升级奖励 最高 8,888', num:'8,888', desc:'等级越高奖励越高，每周一自动发放', grad:'linear-gradient(120deg,#f59e0b,#dc2626 50%,#7c3aed)'}
+    ];
+    html = '<div class="q-promo-h">' + t('tab_discount') + '</div>' + html;
+    html += '<div class="q-act-list">' + acts.map(function(a){
+      return '<div class="q-act"><div class="q-act-banner" style="background:' + a.grad + '"><span class="q-act-tag">HOT</span><div class="q-act-big">' + a.big + '</div><div class="small" style="color:#fff;font-weight:700;position:relative;z-index:1">' + a.sub + '</div><div class="q-act-num">' + a.num + '</div></div>' +
+        '<div class="q-act-foot"><div class="small" style="flex:1;color:#cfe0ff">' + a.desc + '</div><button class="q-view" onclick="toast(t(\'demo_toast\'))">View</button></div></div>';
+    }).join('') + '</div>';
   } else if(tab === 'notices'){
     html += '<div class="card">' + NOTICES.map(function(n){
       return '<div class="list-item"><span class="dot"></span><div style="flex:1"><div class="row wrap" style="gap:8px"><span class="badge b-gold">' + n.date + '</span><span style="font-weight:600">' + esc(S.lang === 'zh' ? n.zh : n.my) + '</span></div></div><button class="btn btn-ghost btn-sm" onclick="toast(t(\'demo_toast\'))">' + t('view_all') + '</button></div>';
